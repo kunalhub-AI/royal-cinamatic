@@ -4,7 +4,8 @@ import { suggestVideoConcepts } from '@/ai/flows/suggest-video-concepts';
 import { z } from 'zod';
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+// The Resend API key is now taken directly from environment variables.
+const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 
 const inquirySchema = z.object({
   planName: z.string(),
@@ -23,29 +24,31 @@ export async function submitInquiry(data: z.infer<typeof inquirySchema>) {
       error: "Invalid data provided." 
     };
   }
-
-  const { name, email, videoType, description, planName } = validatedFields.data;
-  const toEmail = process.env.CONTACT_EMAIL;
-
-  if (!process.env.RESEND_API_KEY || !toEmail) {
-    console.log("Resend API Key or Contact Email not configured. Using console fallback.");
-    console.log("New Inquiry:", { ...validatedFields.data });
-    // For local dev, we'll consider this a success so the UI shows the success state.
-    // In a production app, you might want to return an error.
-    return { success: true };
+  
+  if (!resend) {
+      console.error("Resend is not configured. RESEND_API_KEY is likely missing.");
+      return { 
+        success: false, 
+        error: "Email services are currently unavailable. Please try again later." 
+      };
   }
 
+  const { name, email, videoType, description, planName } = validatedFields.data;
+
   try {
+    // The 'from' address must be from a verified domain in Resend,
+    // or 'onboarding@resend.dev' for development.
+    // The 'to' address is now hardcoded as requested.
     await resend.emails.send({
       from: 'ReelFolio Studio <onboarding@resend.dev>',
-      to: toEmail,
+      to: 'avinashmarabhal8@gmail.com', 
       reply_to: email,
       subject: `New Project Inquiry: ${planName}`,
       html: `
         <h1>New Project Inquiry</h1>
         <p><strong>Plan:</strong> ${planName}</p>
         <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Email from form:</strong> ${email}</p>
         <p><strong>Video Type:</strong> ${videoType}</p>
         <p><strong>Description:</strong></p>
         <p>${description.replace(/\n/g, '<br>')}</p>
@@ -53,10 +56,12 @@ export async function submitInquiry(data: z.infer<typeof inquirySchema>) {
     });
     return { success: true };
   } catch (error) {
-    console.error("Email sending failed:", error);
+    console.error("Resend API Error:", error);
+    // Let's provide a more specific error message if available
+    const errorMessage = error instanceof Error ? error.message : "An unknown error occurred.";
     return { 
       success: false, 
-      error: "Failed to send inquiry. Please try again later." 
+      error: `Failed to send inquiry. ${errorMessage}`
     };
   }
 }
