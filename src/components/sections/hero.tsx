@@ -67,7 +67,7 @@ export default function HeroSection() {
       )} />
 
       {/* Centered Content */}
-      <div className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center">
+      <div className="absolute inset-0 z-40 flex flex-col items-center justify-center text-center">
         <div className="relative space-y-6">
           <h1 
             className={cn(
