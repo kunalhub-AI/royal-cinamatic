@@ -2,7 +2,7 @@
 
 import { suggestVideoConcepts } from '@/ai/flows/suggest-video-concepts';
 import { z } from 'zod';
-import { Resend } from 'resend';
+import nodemailer from 'nodemailer';
 
 const inquirySchema = z.object({
   planName: z.string(),
@@ -16,28 +16,41 @@ export async function submitInquiry(data: z.infer<typeof inquirySchema>) {
   const validatedFields = inquirySchema.safeParse(data);
 
   if (!validatedFields.success) {
-    return { 
-      success: false, 
-      error: "Invalid data provided." 
+    return {
+      success: false,
+      error: "Invalid data provided."
     };
   }
-
-  if (!process.env.RESEND_API_KEY) {
-      console.error("Resend API key is not configured. RESEND_API_KEY is likely missing from .env file.");
-      return { 
-        success: false, 
-        error: "Configuration Error: The Resend API key is missing from the server environment. Please add it to the .env file."
-      };
-  }
-
-  const resend = new Resend(process.env.RESEND_API_KEY);
+  
   const { name, email, videoType, description, planName } = validatedFields.data;
+  
+  const user = process.env.EMAIL_SERVER_USER;
+  const pass = process.env.EMAIL_SERVER_PASSWORD;
+  const to = process.env.EMAIL_TO;
+  
+  if (!user || !pass || !to) {
+    console.error("Nodemailer is not configured. EMAIL_SERVER_USER, EMAIL_SERVER_PASSWORD, or EMAIL_TO are likely missing from .env file.");
+    return {
+      success: false,
+      error: "Configuration Error: The email service is not configured correctly. Please check the server environment variables."
+    };
+  }
+  
+  const transporter = nodemailer.createTransport({
+    host: 'smtp.gmail.com',
+    port: 465,
+    secure: true, 
+    auth: {
+      user: user,
+      pass: pass,
+    },
+  });
 
   try {
-    await resend.emails.send({
-      from: 'ReelFolio Studio <onboarding@resend.dev>',
-      to: 'avinashmarabhal8@gmail.com', 
-      reply_to: email,
+    await transporter.sendMail({
+      from: `"${name}" <${user}>`,
+      to: to, 
+      replyTo: email,
       subject: `New Project Inquiry: ${planName}`,
       html: `
         <h1>New Project Inquiry</h1>
@@ -51,10 +64,10 @@ export async function submitInquiry(data: z.infer<typeof inquirySchema>) {
     });
     return { success: true };
   } catch (error) {
-    console.error("Resend API Error:", error);
+    console.error("Nodemailer Error:", error);
     const errorMessage = error instanceof Error ? error.message : "An unknown error occurred.";
-    return { 
-      success: false, 
+    return {
+      success: false,
       error: `Email provider error: ${errorMessage}`
     };
   }
