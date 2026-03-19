@@ -1,3 +1,46 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-banner",
+      "description": "Cinematic shot of a misty mountain range.",
+      "imageUrl": "https://picsum.photos/seed/hero/1920/1080",
+      "imageHint": "cinematic landscape"
+    },
+    {
+      "id": "reel-1",
+      "description": "Dynamic shot of a city at night.",
+      "imageUrl": "https://picsum.photos/seed/reel1/600/400",
+      "imageHint": "city night"
+    },
+    {
+      "id": "reel-2",
+      "description": "Close up of a musician playing a guitar.",
+      "imageUrl": "https://picsum.photos/seed/reel2/600/400",
+      "imageHint": "musician performance"
+    },
+    {
+      "id": "reel-3",
+      "description": "Aerial drone shot of a coastline.",
+      "imageUrl": "https://picsum.photos/seed/reel3/600/400",
+      "imageHint": "drone coastline"
+    },
+    {
+      "id": "reel-4",
+      "description": "Action shot from a short film.",
+      "imageUrl": "https://picsum.photos/seed/reel4/600/400",
+      "imageHint": "action scene"
+    },
+    {
+      "id": "reel-5",
+      "description": "Candid moment at a wedding.",
+      "imageUrl": "https://picsum.photos/seed/reel5/600/400",
+      "imageHint": "wedding event"
+    },
+    {
+      "id": "reel-6",
+      "description": "A chef plating a gourmet dish.",
+      "imageUrl": "https://picsum.photos/seed/reel6/600/400",
+      "imageHint": "food commercial"
+    }
+  ]
 }

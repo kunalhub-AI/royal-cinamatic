@@ -1,3 +1,50 @@
+"use client";
+
+import { useState } from "react";
+import Header from "@/components/layout/header";
+import HeroSection from "@/components/sections/hero";
+import ReelsSection from "@/components/sections/reels";
+import ServicesSection from "@/components/sections/services";
+import Footer from "@/components/layout/footer";
+import InquiryForm from "@/components/inquiry-form";
+
 export default function Home() {
-  return <></>;
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
+
+  const handlePlanSelect = (planName: string) => {
+    setSelectedPlan(planName);
+    setIsFormOpen(true);
+  };
+
+  const handleFormClose = (open: boolean) => {
+    if (!open) {
+      setIsFormOpen(false);
+      // Delay setting plan to null to avoid flicker during closing animation
+      setTimeout(() => {
+        setSelectedPlan(null);
+      }, 300);
+    } else {
+      setIsFormOpen(true);
+    }
+  };
+
+  return (
+    <div className="flex min-h-screen flex-col">
+      <Header />
+      <main className="flex-1">
+        <HeroSection />
+        <ReelsSection />
+        <ServicesSection onPlanSelect={handlePlanSelect} />
+      </main>
+      <Footer />
+      {selectedPlan && (
+        <InquiryForm
+          isOpen={isFormOpen}
+          onOpenChange={handleFormClose}
+          planName={selectedPlan}
+        />
+      )}
+    </div>
+  );
 }
