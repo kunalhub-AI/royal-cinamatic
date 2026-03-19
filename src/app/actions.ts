@@ -26,7 +26,7 @@ export async function submitInquiry(data: z.infer<typeof inquirySchema>) {
       console.error("Resend API key is not configured. RESEND_API_KEY is likely missing from .env file.");
       return { 
         success: false, 
-        error: "Email services are currently unavailable. The API key is missing." 
+        error: "Configuration Error: The Resend API key is missing from the server environment. Please add it to the .env file."
       };
   }
 
@@ -55,7 +55,7 @@ export async function submitInquiry(data: z.infer<typeof inquirySchema>) {
     const errorMessage = error instanceof Error ? error.message : "An unknown error occurred.";
     return { 
       success: false, 
-      error: `Failed to send inquiry. ${errorMessage}`
+      error: `Email provider error: ${errorMessage}`
     };
   }
 }
