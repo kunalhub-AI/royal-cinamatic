@@ -30,6 +30,18 @@ export default function HeroSection() {
     };
   }, []);
 
+  useEffect(() => {
+    if (animationState !== 'done') {
+      document.body.style.overflowY = 'hidden';
+    } else {
+      document.body.style.overflowY = 'auto';
+    }
+    // Cleanup function to ensure scroll is restored if the component unmounts.
+    return () => {
+      document.body.style.overflowY = 'auto';
+    };
+  }, [animationState]);
+
   const handleScroll = () => {
     const servicesSection = document.getElementById("services");
     if (servicesSection) {
