@@ -4,9 +4,6 @@ import { suggestVideoConcepts } from '@/ai/flows/suggest-video-concepts';
 import { z } from 'zod';
 import { Resend } from 'resend';
 
-// The Resend API key is now taken directly from environment variables.
-const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
-
 const inquirySchema = z.object({
   planName: z.string(),
   name: z.string().min(2, "Name is required."),
@@ -24,21 +21,19 @@ export async function submitInquiry(data: z.infer<typeof inquirySchema>) {
       error: "Invalid data provided." 
     };
   }
-  
-  if (!resend) {
-      console.error("Resend is not configured. RESEND_API_KEY is likely missing.");
+
+  if (!process.env.RESEND_API_KEY) {
+      console.error("Resend API key is not configured. RESEND_API_KEY is likely missing from .env file.");
       return { 
         success: false, 
-        error: "Email services are currently unavailable. Please try again later." 
+        error: "Email services are currently unavailable. The API key is missing." 
       };
   }
 
+  const resend = new Resend(process.env.RESEND_API_KEY);
   const { name, email, videoType, description, planName } = validatedFields.data;
 
   try {
-    // The 'from' address must be from a verified domain in Resend,
-    // or 'onboarding@resend.dev' for development.
-    // The 'to' address is now hardcoded as requested.
     await resend.emails.send({
       from: 'ReelFolio Studio <onboarding@resend.dev>',
       to: 'avinashmarabhal8@gmail.com', 
@@ -57,7 +52,6 @@ export async function submitInquiry(data: z.infer<typeof inquirySchema>) {
     return { success: true };
   } catch (error) {
     console.error("Resend API Error:", error);
-    // Let's provide a more specific error message if available
     const errorMessage = error instanceof Error ? error.message : "An unknown error occurred.";
     return { 
       success: false, 
