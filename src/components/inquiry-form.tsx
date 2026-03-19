@@ -103,7 +103,7 @@ export default function InquiryForm({ isOpen, onOpenChange, planName }: InquiryF
 
   return (
     <Dialog open={isOpen} onOpenChange={handleClose}>
-      <DialogContent className="max-w-2xl">
+      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
         {isSuccess ? (
           <SubmissionSuccess onDone={() => handleClose(false)} />
         ) : (
