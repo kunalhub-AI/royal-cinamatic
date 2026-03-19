@@ -1,34 +1,18 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { ArrowDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export default function HeroSection() {
+type HeroSectionProps = {
+  animationState: "typing" | "revealing" | "done";
+};
+
+export default function HeroSection({ animationState }: HeroSectionProps) {
   const heroImage = PlaceHolderImages.find((img) => img.id === "hero-banner");
-  const [animationState, setAnimationState] = useState("typing");
-
-  useEffect(() => {
-    const revealDelay = 2500; // Start fading after typing + a small pause
-    const animationDoneDelay = revealDelay + 1000; // Fade duration is 1000ms
-
-    const revealTimer = setTimeout(() => {
-      setAnimationState("revealing");
-    }, revealDelay);
-
-    const doneTimer = setTimeout(() => {
-        setAnimationState("done");
-    }, animationDoneDelay);
-
-
-    return () => {
-      clearTimeout(revealTimer);
-      clearTimeout(doneTimer);
-    };
-  }, []);
 
   useEffect(() => {
     if (animationState !== 'done') {

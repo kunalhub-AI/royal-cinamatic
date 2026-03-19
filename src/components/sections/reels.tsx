@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Film } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const reels = PlaceHolderImages.filter((img) => img.id.startsWith("reel-"));
 const reelDetails = [
@@ -13,12 +14,19 @@ const reelDetails = [
   { title: "Culinary Art", description: "A visual feast for a high-end restaurant." },
 ];
 
-export default function ReelsSection() {
+type ReelsSectionProps = {
+  animationState: "typing" | "revealing" | "done";
+};
+
+export default function ReelsSection({ animationState }: ReelsSectionProps) {
   return (
     <section id="reels" className="py-16 md:py-24">
       <div className="container">
         <div className="mx-auto mb-12 max-w-3xl text-center">
-          <h2 className="font-headline text-4xl font-bold md:text-5xl">Our Work</h2>
+          <h2 className={cn(
+              "font-headline text-4xl font-bold md:text-5xl transition-colors duration-1000",
+              animationState !== 'done' ? 'text-background' : 'text-foreground'
+            )}>Our Work</h2>
           <p className="mt-4 text-lg text-muted-foreground">
             A collection of moments we've crafted. Each project is a unique story told through our lens.
           </p>
