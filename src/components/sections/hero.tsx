@@ -30,8 +30,8 @@ export default function HeroSection() {
       <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
         <div className="relative z-10 space-y-6">
-          <h1 className="font-headline text-5xl font-bold tracking-tight text-foreground md:text-7xl lg:text-8xl">
-            ReelFolio Studio
+          <h1 className="font-headline text-5xl font-bold tracking-tight text-foreground md:text-7xl lg:text-8xl w-max mx-auto overflow-hidden whitespace-nowrap border-r-4 animate-typing-hero">
+            SK Cinematic
           </h1>
           <p className="max-w-2xl text-lg text-muted-foreground md:text-xl">
             Crafting Cinematic Stories That Resonate
