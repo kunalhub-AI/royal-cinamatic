@@ -7,7 +7,8 @@ import nodemailer from 'nodemailer';
 const inquirySchema = z.object({
   planName: z.string(),
   name: z.string().min(2, "Name is required."),
-  email: z.string().email("Invalid email address."),
+  email: z.string().email("Invalid email address.").optional(),
+  phone: z.string().optional(),
   videoType: z.string().min(1, "Please select a video type."),
   description: z.string().min(10, "Please provide a brief description (min. 10 characters)."),
 });
@@ -22,7 +23,7 @@ export async function submitInquiry(data: z.infer<typeof inquirySchema>) {
     };
   }
   
-  const { name, email, videoType, description, planName } = validatedFields.data;
+  const { name, email, phone, videoType, description, planName } = validatedFields.data;
   
   const user = process.env.EMAIL_SERVER_USER;
   const pass = process.env.EMAIL_SERVER_PASSWORD;
@@ -46,21 +47,115 @@ export async function submitInquiry(data: z.infer<typeof inquirySchema>) {
     },
   });
 
+  const emailHtml = `
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+                background-color: #f4f4f4;
+                margin: 0;
+                padding: 0;
+                color: #333;
+            }
+            .container {
+                width: 100%;
+                max-width: 600px;
+                margin: 20px auto;
+                background-color: #ffffff;
+                border-radius: 8px;
+                overflow: hidden;
+                border: 1px solid #ddd;
+            }
+            .header {
+                background-color: #202A2D;
+                color: #ffffff;
+                padding: 20px;
+                text-align: center;
+            }
+            .header h1 {
+                margin: 0;
+                font-size: 24px;
+                color: #66BBDB;
+            }
+            .content {
+                padding: 30px;
+            }
+            .content h2 {
+                color: #202A2D;
+                font-size: 20px;
+            }
+            .info-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 20px;
+            }
+            .info-table td {
+                padding: 12px 0;
+                border-bottom: 1px solid #eee;
+            }
+            .info-table td.label {
+                font-weight: bold;
+                width: 120px;
+                color: #555;
+            }
+            .description-box {
+                background-color: #f9f9f9;
+                border: 1px solid #eee;
+                border-radius: 4px;
+                padding: 15px;
+                margin-top: 10px;
+            }
+            .footer {
+                text-align: center;
+                padding: 20px;
+                font-size: 12px;
+                color: #777;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <h1>New Project Inquiry</h1>
+            </div>
+            <div class="content">
+                <h2>${planName}</h2>
+                <table class="info-table">
+                    <tr>
+                        <td class="label">Name:</td>
+                        <td>${name}</td>
+                    </tr>
+                    ${email ? `<tr><td class="label">Email:</td><td><a href="mailto:${email}" style="color: #66BBDB;">${email}</a></td></tr>` : ''}
+                    ${phone ? `<tr><td class="label">Phone:</td><td>${phone}</td></tr>` : ''}
+                    <tr>
+                        <td class="label">Video Type:</td>
+                        <td>${videoType}</td>
+                    </tr>
+                </table>
+                <h3>Project Description</h3>
+                <div class="description-box">
+                    <p>${description.replace(/\n/g, '<br>')}</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            ReelFolio Studio
+        </div>
+    </body>
+    </html>
+  `;
+
   try {
     await transporter.sendMail({
-      from: `"${name}" <${user}>`,
+      from: `"ReelFolio Studio Inquiry" <${user}>`,
       to: to, 
       replyTo: email,
-      subject: `New Project Inquiry: ${planName}`,
-      html: `
-        <h1>New Project Inquiry</h1>
-        <p><strong>Plan:</strong> ${planName}</p>
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email from form:</strong> ${email}</p>
-        <p><strong>Video Type:</strong> ${videoType}</p>
-        <p><strong>Description:</strong></p>
-        <p>${description.replace(/\n/g, '<br>')}</p>
-      `,
+      subject: `New Project Inquiry: ${planName} from ${name}`,
+      html: emailHtml,
     });
     return { success: true };
   } catch (error) {

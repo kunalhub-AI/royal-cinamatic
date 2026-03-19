@@ -17,10 +17,15 @@ import SubmissionSuccess from "./submission-success";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
-  email: z.string().email("Please enter a valid email address."),
+  email: z.string().email("Please enter a valid email.").optional().or(z.literal('')),
+  phone: z.string().optional(),
   videoType: z.string({ required_error: "Please select a video type." }).min(1, "Please select a video type."),
   description: z.string().min(10, "Description must be at least 10 characters."),
+}).refine(data => data.email || data.phone, {
+  message: "Either email or phone number is required.",
+  path: ["phone"], 
 });
+
 
 type InquiryFormProps = {
   isOpen: boolean;
@@ -39,6 +44,7 @@ export default function InquiryForm({ isOpen, onOpenChange, planName }: InquiryF
     defaultValues: {
       name: "",
       email: "",
+      phone: "",
       videoType: "",
       description: "",
     },
@@ -58,7 +64,7 @@ export default function InquiryForm({ isOpen, onOpenChange, planName }: InquiryF
       const result = await getAiConcept(videoType, description);
       if (result.concept) {
         const currentDescription = form.getValues("description");
-        form.setValue("description", `${currentDescription}\n\n---\nAI Suggestion:\n${result.concept}`);
+        form.setValue("description", `${currentDescription}\\n\\n---\\nAI Suggestion:\\n${result.concept}`);
       } else if (result.error) {
         toast({
           variant: "destructive",
@@ -118,14 +124,21 @@ export default function InquiryForm({ isOpen, onOpenChange, planName }: InquiryF
                       <FormMessage />
                     </FormItem>
                   )} />
-                  <FormField control={form.control} name="email" render={({ field }) => (
+                   <FormField control={form.control} name="phone" render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Email Address</FormLabel>
-                      <FormControl><Input placeholder="john.doe@email.com" {...field} /></FormControl>
+                      <FormLabel>Phone Number</FormLabel>
+                      <FormControl><Input placeholder="(123) 456-7890" {...field} /></FormControl>
                       <FormMessage />
                     </FormItem>
                   )} />
                 </div>
+                 <FormField control={form.control} name="email" render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Email Address (Optional)</FormLabel>
+                      <FormControl><Input placeholder="john.doe@email.com" {...field} /></FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )} />
                 <FormField control={form.control} name="videoType" render={({ field }) => (
                   <FormItem>
                     <FormLabel>Type of Video</FormLabel>
