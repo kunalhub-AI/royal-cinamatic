@@ -218,10 +218,6 @@ export default function InquiryForm({
                         <FormControl>
                           <Input placeholder="+91 98765 43210" {...field} />
                         </FormControl>
-                        <FormDescription>
-                          Optional if you provide email. Use a valid Indian
-                          number like +91 98765 43210.
-                        </FormDescription>
                         <FormMessage />
                       </FormItem>
                     )}
