@@ -55,7 +55,7 @@ const formSchema = z
             ctx.addIssue({
               code: z.ZodIssueCode.custom,
               message:
-                "Please enter a valid Indian phone number, like +91 98765 43210.",
+                "Please enter a valid phone number, like 98765 43210.",
             });
           }
         }
@@ -199,10 +199,6 @@ export default function InquiryForm({
                         <FormControl>
                           <Input placeholder="+91 98765 43210" {...field} />
                         </FormControl>
-                        <FormDescription>
-                          Optional, but required if email is left blank. Use a
-                          valid Indian number like +91 98765 43210.
-                        </FormDescription>
                         <FormMessage />
                       </FormItem>
                     )}
