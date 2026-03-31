@@ -160,14 +160,7 @@ export default function InquiryForm({ isOpen, onOpenChange, planName }: InquiryF
                   <FormItem>
                     <div className="flex items-center justify-between">
                       <FormLabel>Project Description</FormLabel>
-                      <Button type="button" variant="ghost" size="sm" onClick={handleAiSuggest} disabled={isAiLoading}>
-                        {isAiLoading ? (
-                          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                        ) : (
-                          <WandSparkles className="mr-2 h-4 w-4 text-accent" />
-                        )}
-                        Suggest a Concept
-                      </Button>
+                     
                     </div>
                     <FormControl><Textarea placeholder="Describe your vision, goals, and any specific requirements..." rows={5} {...field} /></FormControl>
                     <FormMessage />
