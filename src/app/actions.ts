@@ -1,8 +1,21 @@
-'use server';
+"use server";
 
-import { suggestVideoConcepts } from '@/ai/flows/suggest-video-concepts';
-import { z } from 'zod';
-import nodemailer from 'nodemailer';
+import { headers } from "next/headers";
+import { suggestVideoConcepts } from "@/ai/flows/suggest-video-concepts";
+import { z } from "zod";
+import nodemailer from "nodemailer";
+
+const submissionTracker = new Map<string, number[]>();
+const RATE_LIMIT_WINDOW_MS = 60 * 1000;
+const RATE_LIMIT_MAX_SUBMISSIONS = 5;
+
+function getClientIp() {
+  const forwardedFor = headers().get("x-forwarded-for");
+  if (forwardedFor) {
+    return forwardedFor.split(",")[0].trim();
+  }
+  return headers().get("x-real-ip") || "unknown";
+}
 
 const inquirySchema = z.object({
   planName: z.string(),
@@ -10,7 +23,9 @@ const inquirySchema = z.object({
   email: z.string().email("Invalid email address.").optional(),
   phone: z.string().optional(),
   videoType: z.string().min(1, "Please select a video type."),
-  description: z.string().min(10, "Please provide a brief description (min. 10 characters)."),
+  description: z
+    .string()
+    .min(10, "Please provide a brief description (min. 10 characters)."),
 });
 
 export async function submitInquiry(data: z.infer<typeof inquirySchema>) {
@@ -19,28 +34,50 @@ export async function submitInquiry(data: z.infer<typeof inquirySchema>) {
   if (!validatedFields.success) {
     return {
       success: false,
-      error: "Invalid data provided."
+      error: "Invalid data provided.",
     };
   }
-  
-  const { name, email, phone, videoType, description, planName } = validatedFields.data;
-  
+
+  const { name, email, phone, videoType, description, planName } =
+    validatedFields.data;
+
+  const clientIp = getClientIp();
+  const clientKey =
+    clientIp !== "unknown" ? clientIp : email || phone || "anonymous";
+  const now = Date.now();
+  const recentSubmissions = (submissionTracker.get(clientKey) ?? []).filter(
+    (timestamp) => now - timestamp <= RATE_LIMIT_WINDOW_MS
+  );
+
+  if (recentSubmissions.length >= RATE_LIMIT_MAX_SUBMISSIONS) {
+    return {
+      success: false,
+      error:
+        "Rate limit exceeded. Please wait a minute before sending more inquiries.",
+    };
+  }
+
+  submissionTracker.set(clientKey, [...recentSubmissions, now]);
+
   const user = process.env.EMAIL_SERVER_USER;
   const pass = process.env.EMAIL_SERVER_PASSWORD;
   const to = process.env.EMAIL_TO;
-  
+
   if (!user || !pass || !to) {
-    console.error("Nodemailer is not configured. EMAIL_SERVER_USER, EMAIL_SERVER_PASSWORD, or EMAIL_TO are likely missing from .env file.");
+    console.error(
+      "Nodemailer is not configured. EMAIL_SERVER_USER, EMAIL_SERVER_PASSWORD, or EMAIL_TO are likely missing from .env file."
+    );
     return {
       success: false,
-      error: "Configuration Error: The email service is not configured correctly. Please check the server environment variables."
+      error:
+        "Configuration Error: The email service is not configured correctly. Please check the server environment variables.",
     };
   }
-  
+
   const transporter = nodemailer.createTransport({
-    host: 'smtp.gmail.com',
+    host: "smtp.gmail.com",
     port: 465,
-    secure: true, 
+    secure: true,
     auth: {
       user: user,
       pass: pass,
@@ -129,8 +166,16 @@ export async function submitInquiry(data: z.infer<typeof inquirySchema>) {
                         <td class="label">Name:</td>
                         <td>${name}</td>
                     </tr>
-                    ${email ? `<tr><td class="label">Email:</td><td><a href="mailto:${email}" style="color: #66BBDB;">${email}</a></td></tr>` : ''}
-                    ${phone ? `<tr><td class="label">Phone:</td><td>${phone}</td></tr>` : ''}
+                    ${
+                      email
+                        ? `<tr><td class="label">Email:</td><td><a href="mailto:${email}" style="color: #66BBDB;">${email}</a></td></tr>`
+                        : ""
+                    }
+                    ${
+                      phone
+                        ? `<tr><td class="label">Phone:</td><td>${phone}</td></tr>`
+                        : ""
+                    }
                     <tr>
                         <td class="label">Video Type:</td>
                         <td>${videoType}</td>
@@ -138,7 +183,7 @@ export async function submitInquiry(data: z.infer<typeof inquirySchema>) {
                 </table>
                 <h3>Project Description</h3>
                 <div class="description-box">
-                    <p>${description.replace(/\n/g, '<br>')}</p>
+                    <p>${description.replace(/\n/g, "<br>")}</p>
                 </div>
             </div>
         </div>
@@ -152,7 +197,7 @@ export async function submitInquiry(data: z.infer<typeof inquirySchema>) {
   try {
     await transporter.sendMail({
       from: `"ReelFolio Studio Inquiry" <${user}>`,
-      to: to, 
+      to: to,
       replyTo: email,
       subject: `New Project Inquiry: ${planName} from ${name}`,
       html: emailHtml,
@@ -160,25 +205,28 @@ export async function submitInquiry(data: z.infer<typeof inquirySchema>) {
     return { success: true };
   } catch (error) {
     console.error("Nodemailer Error:", error);
-    const errorMessage = error instanceof Error ? error.message : "An unknown error occurred.";
+    const errorMessage =
+      error instanceof Error ? error.message : "An unknown error occurred.";
     return {
       success: false,
-      error: `Email provider error: ${errorMessage}`
+      error: `Email provider error: ${errorMessage}`,
     };
   }
 }
 
-
 export async function getAiConcept(videoType: string, description: string) {
-    if (!videoType || !description || description.length < 10) {
-        return { error: 'Please select a video type and provide a description (min. 10 characters).' };
-    }
+  if (!videoType || !description || description.length < 10) {
+    return {
+      error:
+        "Please select a video type and provide a description (min. 10 characters).",
+    };
+  }
 
-    try {
-        const result = await suggestVideoConcepts({ videoType, description });
-        return { concept: result.concept };
-    } catch (e) {
-        console.error(e);
-        return { error: 'Failed to generate concept. Please try again.' };
-    }
+  try {
+    const result = await suggestVideoConcepts({ videoType, description });
+    return { concept: result.concept };
+  } catch (e) {
+    console.error(e);
+    return { error: "Failed to generate concept. Please try again." };
+  }
 }

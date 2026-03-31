@@ -54,8 +54,7 @@ const formSchema = z
           if (!isValidIndianPhone) {
             ctx.addIssue({
               code: z.ZodIssueCode.custom,
-              message:
-                "Please enter a valid phone number, like 98765 43210.",
+              message: "Please enter a valid phone number, like 98765 43210.",
             });
           }
         }
@@ -86,6 +85,11 @@ export default function InquiryForm({
   const [isAiLoading, startAiTransition] = useTransition();
   const [isSubmitting, startSubmitTransition] = useTransition();
   const [isSuccess, setIsSuccess] = useState(false);
+  const [submitTimestamps, setSubmitTimestamps] = useState<number[]>([]);
+  const recentSubmissions = submitTimestamps.filter(
+    (timestamp) => Date.now() - timestamp <= 60_000
+  );
+  const isRateLimited = recentSubmissions.length >= 5;
   const { toast } = useToast();
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -129,9 +133,24 @@ export default function InquiryForm({
   };
 
   const onSubmit = (values: z.infer<typeof formSchema>) => {
+    const now = Date.now();
+    const recent = submitTimestamps.filter(
+      (timestamp) => now - timestamp <= 60_000
+    );
+
+    if (recent.length >= 5) {
+      toast({
+        variant: "destructive",
+        title: "Rate limit reached",
+        description: "Please wait one minute before submitting again.",
+      });
+      return;
+    }
+
     startSubmitTransition(async () => {
       const result = await submitInquiry({ ...values, planName });
       if (result.success) {
+        setSubmitTimestamps([...recent, now]);
         setIsSuccess(true);
       } else {
         toast({
@@ -199,6 +218,10 @@ export default function InquiryForm({
                         <FormControl>
                           <Input placeholder="+91 98765 43210" {...field} />
                         </FormControl>
+                        <FormDescription>
+                          Optional if you provide email. Use a valid Indian
+                          number like +91 98765 43210.
+                        </FormDescription>
                         <FormMessage />
                       </FormItem>
                     )}
@@ -281,13 +304,19 @@ export default function InquiryForm({
                 <Button
                   type="submit"
                   className="w-full"
-                  disabled={isSubmitting}
+                  disabled={isSubmitting || isRateLimited}
                 >
                   {isSubmitting && (
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                   )}
                   Submit Inquiry
                 </Button>
+                {isRateLimited && (
+                  <p className="text-sm text-destructive">
+                    You can send up to 5 inquiries per minute. Please wait a bit
+                    before sending another.
+                  </p>
+                )}
               </form>
             </Form>
           </>
