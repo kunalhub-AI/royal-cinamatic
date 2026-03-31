@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Header from "@/components/layout/header";
 import HeroSection from "@/components/sections/hero";
@@ -9,9 +9,38 @@ import ServicesSection from "@/components/sections/services";
 import Footer from "@/components/layout/footer";
 import InquiryForm from "@/components/inquiry-form";
 
-export default function Home() {
+function InquiryFormWithSearchParams({
+  onOpenChange,
+}: {
+  onOpenChange: (open: boolean) => void;
+}) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const selectedPlan = searchParams.get("plan");
+  const isFormOpen = !!selectedPlan;
+
+  const handleFormClose = (open: boolean) => {
+    if (!open) {
+      router.push("/", { scroll: false });
+    }
+    onOpenChange(open);
+  };
+
+  if (!selectedPlan) {
+    return null;
+  }
+
+  return (
+    <InquiryForm
+      isOpen={isFormOpen}
+      onOpenChange={handleFormClose}
+      planName={selectedPlan}
+    />
+  );
+}
+
+export default function Home() {
+  const router = useRouter();
   const [animationState, setAnimationState] = useState("typing");
 
   useEffect(() => {
@@ -23,9 +52,8 @@ export default function Home() {
     }, revealDelay);
 
     const doneTimer = setTimeout(() => {
-        setAnimationState("done");
+      setAnimationState("done");
     }, animationDoneDelay);
-
 
     return () => {
       clearTimeout(revealTimer);
@@ -33,15 +61,11 @@ export default function Home() {
     };
   }, []);
 
-
-  const selectedPlan = searchParams.get("plan");
-  const isFormOpen = !!selectedPlan;
-
   const handlePlanSelect = (planName: string) => {
     router.push(`/?plan=${encodeURIComponent(planName)}`, { scroll: false });
   };
 
-  const handleFormClose = (open: boolean) => {
+  const handleSearchFormOpenChange = (open: boolean) => {
     if (!open) {
       router.push("/", { scroll: false });
     }
@@ -56,13 +80,11 @@ export default function Home() {
         <ServicesSection onPlanSelect={handlePlanSelect} />
       </main>
       <Footer />
-      {selectedPlan && (
-        <InquiryForm
-          isOpen={isFormOpen}
-          onOpenChange={handleFormClose}
-          planName={selectedPlan}
+      <Suspense fallback={null}>
+        <InquiryFormWithSearchParams
+          onOpenChange={handleSearchFormOpenChange}
         />
-      )}
+      </Suspense>
     </div>
   );
 }
