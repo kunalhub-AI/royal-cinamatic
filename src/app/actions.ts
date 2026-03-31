@@ -20,7 +20,11 @@ function getClientIp() {
 const inquirySchema = z.object({
   planName: z.string(),
   name: z.string().min(2, "Name is required."),
-  email: z.string().email("Invalid email address.").optional(),
+  email: z
+    .string()
+    .email("Invalid email address.")
+    .optional()
+    .or(z.literal("")),
   phone: z.string().optional(),
   videoType: z.string().min(1, "Please select a video type."),
   description: z
@@ -198,7 +202,7 @@ export async function submitInquiry(data: z.infer<typeof inquirySchema>) {
     await transporter.sendMail({
       from: `"ReelFolio Studio Inquiry" <${user}>`,
       to: to,
-      replyTo: email,
+      ...(email ? { replyTo: email } : {}),
       subject: `New Project Inquiry: ${planName} from ${name}`,
       html: emailHtml,
     });
