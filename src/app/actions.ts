@@ -7,7 +7,7 @@ import nodemailer from "nodemailer";
 
 const submissionTracker = new Map<string, number[]>();
 const RATE_LIMIT_WINDOW_MS = 60 * 1000;
-const RATE_LIMIT_MAX_SUBMISSIONS = 5;
+const RATE_LIMIT_MAX_SUBMISSIONS = 2;
 
 function getClientIp() {
   const forwardedFor = headers().get("x-forwarded-for");
