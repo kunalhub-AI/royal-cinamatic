@@ -10,7 +10,7 @@ export const siteData = {
   team: [
     {
       name: "Karan Bhange",
-      role: "Lead Editor / Founder",
+      role: "cinematographer",
       phone: "9921139862",
       insta:
         "https://www.instagram.com/karan_bhange12?igsh=MWxoMzE1OTZocXMwaw==",
@@ -18,7 +18,7 @@ export const siteData = {
     },
     {
       name: "Omi",
-      role: "Creative Director",
+      role: "Editor",
       phone: "9175212419",
       insta: "https://www.instagram.com/_omii_2529?igsh=ZGM2NHA0dnJ6eGJu",
       image: "/Royal-Cinematic-omi.jpeg",
