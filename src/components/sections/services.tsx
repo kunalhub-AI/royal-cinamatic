@@ -20,6 +20,20 @@ type ServicesSectionProps = {
   onPlanSelect: (planName: string) => void;
 };
 
+type GraphicDesignItem = {
+  label: string;
+  emoji: string;
+  premium?: boolean;
+};
+
+type GraphicDesignCategory = {
+  title: string;
+  subtitle: string;
+  price: string;
+  items: GraphicDesignItem[];
+  highlight?: boolean;
+};
+
 const featuredReels = [
   {
     title: "Reels / Shorts",
@@ -59,6 +73,61 @@ const corePlans = [
     price: "₹2,000 – ₹4,000 / min",
     features: ["Custom branding", "Cinematic grade", "Advanced VFX"],
     icon: Sparkles,
+  },
+];
+
+const graphicDesignCategories: GraphicDesignCategory[] = [
+  {
+    title: "Social Media Kit",
+    subtitle: "YouTube, Thumbnail, Instagram, Facebook, Gaming",
+    price: "Starts at ₹100",
+    items: [
+      { label: "YouTube Thumbnail", emoji: "🎬" },
+      { label: "Instagram Post", emoji: "📱" },
+      { label: "Facebook Cover", emoji: "📘" },
+      { label: "Gaming Banner", emoji: "🎮" },
+      { label: "Thumbnail Set", emoji: "🖼️" },
+    ],
+  },
+  {
+    title: "Personal & Celebrations",
+    subtitle: "Birthday, Anniversary, Baby Shower, Graduation, Party, Events",
+    price: "Starts at ₹150",
+    items: [
+      { label: "Birthday", emoji: "🎂" },
+      { label: "Anniversary", emoji: "💖" },
+      { label: "Baby Shower", emoji: "🍼" },
+      { label: "Graduation", emoji: "🎓" },
+      { label: "Party", emoji: "🎉" },
+      { label: "Events", emoji: "🎊" },
+      { label: "Wedding", emoji: "💍", premium: true },
+      { label: "Engagement", emoji: "💑", premium: true },
+    ],
+  },
+  {
+    title: "Business & Commercial",
+    subtitle: "Shop, Business, Website, Sale, Offers, Festivals",
+    price: "Starts at ₹150",
+    items: [
+      { label: "Shop Banner", emoji: "🏪" },
+      { label: "Business Promo", emoji: "🏢" },
+      { label: "Website Hero", emoji: "🖥️" },
+      { label: "Sale Creative", emoji: "🏷️" },
+      { label: "Offers Post", emoji: "📣" },
+      { label: "Festival Campaign", emoji: "🎆" },
+    ],
+    highlight: true,
+  },
+  {
+    title: "Custom Request",
+    subtitle: "Anything else you want designed",
+    price: "₹100 – ₹300",
+    items: [
+      { label: "Custom Campaign", emoji: "✨" },
+      { label: "Brand Refresh", emoji: "🔧" },
+      { label: "Event Invite", emoji: "✉️" },
+      { label: "Special Artwork", emoji: "🎨" },
+    ],
   },
 ];
 
@@ -209,6 +278,87 @@ export default function ServicesSection({
               </Card>
             );
           })}
+        </div>
+
+        <div className="mt-16 rounded-[2rem] border border-gray-700 bg-[#0f172a] p-6 md:p-8">
+          <div className="mb-8 text-center">
+            <p className="text-sm uppercase tracking-[0.28em] text-cyan-400">
+              Graphic Design & Banners
+            </p>
+            <h3 className="mt-3 text-3xl font-semibold text-white md:text-4xl">
+              High-impact banner packages with clear service details.
+            </h3>
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-slate-400">
+              Four clean categories with transparent banner services and a
+              static item overview.
+            </p>
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-4">
+            {graphicDesignCategories.map((category) => {
+              const highlightClasses = category.highlight
+                ? "border-transparent bg-gradient-to-br from-cyan-500/20 via-slate-950/70 to-slate-950/90 p-[1px]"
+                : "border-gray-700 bg-white/5";
+              return (
+                <div
+                  key={category.title}
+                  className={`group overflow-hidden rounded-3xl border ${highlightClasses} transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(6,182,212,0.16)]`}
+                >
+                  <div className="h-full rounded-3xl bg-[#0f172a] p-6">
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <p className="text-xs uppercase tracking-[0.35em] text-slate-400">
+                          {category.subtitle}
+                        </p>
+                        <h4 className="mt-4 text-2xl font-semibold text-white">
+                          {category.title}
+                        </h4>
+                      </div>
+                    </div>
+
+                    <div className="mt-6 rounded-3xl border border-slate-800 bg-slate-950/40 p-4">
+                      <p className="text-xs uppercase tracking-[0.32em] text-slate-400">
+                        Starting at
+                      </p>
+                      <p className="mt-2 text-2xl font-extrabold text-white">
+                        {category.price}
+                      </p>
+                    </div>
+
+                    <div className="mt-6 space-y-3 text-sm text-slate-200">
+                      {category.items.map((item) => (
+                        <div
+                          key={item.label}
+                          className="flex items-center justify-between rounded-2xl border border-slate-800 bg-white/5 px-4 py-3"
+                        >
+                          <span className="flex items-center gap-3">
+                            <span>{item.emoji}</span>
+                            <span>{item.label}</span>
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="mt-6">
+                      <Button
+                        asChild
+                        className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-cyan-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition-all duration-300 hover:bg-cyan-400 hover:shadow-[0_20px_40px_rgba(6,182,212,0.18)]"
+                      >
+                        <a
+                          href="https://wa.me/919921139862?text=Hi%20Royal%20Cinematic,%20I'm%20interested%20in%20your%20graphic%20design%20services!"
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Order Now
+                          <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                        </a>
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
 
         <div className="mt-16 rounded-3xl border border-gray-700 bg-[#1f2937] px-5 py-8 md:px-8">

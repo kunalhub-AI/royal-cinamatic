@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Mail, Phone } from "lucide-react";
+import { ArrowLeft, Instagram, Mail, Phone, Youtube } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Header from "@/components/layout/header";
 import { siteConfig } from "@/lib/siteConfig";
@@ -123,6 +123,34 @@ export default function AboutPage() {
                       <span className="text-sm font-medium">{number}</span>
                     </a>
                   ))}
+                </div>
+                <div className="mt-6 rounded-3xl border border-white/10 bg-white/5 p-5">
+                  <p className="text-xs uppercase tracking-[0.36em] text-slate-400">
+                    Connect
+                  </p>
+                  <p className="mt-3 text-slate-300">
+                    Follow for more work and stay updated with our latest edits.
+                  </p>
+                  <div className="mt-5 flex flex-wrap items-center gap-3">
+                    <a
+                      href={siteConfig.social.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-center gap-2 text-slate-200 transition hover:text-pink-500"
+                    >
+                      <Instagram className="h-5 w-5 text-slate-200 transition group-hover:text-pink-500" />
+                      <span className="text-sm font-medium">Instagram</span>
+                    </a>
+                    <a
+                      href={siteConfig.social.youtube}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-center gap-2 text-slate-200 transition hover:text-red-600"
+                    >
+                      <Youtube className="h-5 w-5 text-slate-200 transition group-hover:text-red-600" />
+                      <span className="text-sm font-medium">YouTube</span>
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>

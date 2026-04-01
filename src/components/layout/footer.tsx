@@ -27,17 +27,25 @@ export default function Footer() {
 
           <div className="space-y-4">
             <p className="text-sm uppercase tracking-[0.3em] text-cyan-300">
-              Quick Links
+              Follow Us
             </p>
+            <p className="text-sm text-slate-400">Follow for more work</p>
             <div className="space-y-2 text-sm text-slate-300">
-              <a href="/" className="block hover:text-white">
-                Home
+              <a
+                href={siteConfig.social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block hover:text-pink-500"
+              >
+                Instagram
               </a>
-              <a href="/" className="block hover:text-white">
-                Services
-              </a>
-              <a href="/about" className="block hover:text-white">
-                About
+              <a
+                href={siteConfig.social.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block hover:text-red-600"
+              >
+                YouTube
               </a>
             </div>
           </div>
