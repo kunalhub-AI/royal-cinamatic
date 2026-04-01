@@ -11,7 +11,7 @@ export function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
-      className="fixed bottom-6 right-6 z-50 inline-flex h-16 w-16 items-center justify-center rounded-full border border-cyan-800/20 bg-white shadow-2xl transition-transform duration-200 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-cyan-300/60"
+      className="fixed bottom-6 right-6 z-50 inline-flex h-16 w-16 items-center justify-center rounded-full border border-cyan-800/20 bg-white shadow-2xl transition-transform duration-200 hover:scale-110 animate-breath focus:outline-none focus:ring-2 focus:ring-cyan-300/60"
     >
       <img src={whatsappLogo} alt="WhatsApp" className="h-8 w-8" />
     </a>

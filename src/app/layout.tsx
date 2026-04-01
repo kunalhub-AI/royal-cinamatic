@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
+import Footer from "@/components/layout/footer";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 
 export const metadata: Metadata = {
@@ -29,6 +30,7 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         {children}
+        <Footer />
         <Toaster />
         <WhatsAppButton />
       </body>

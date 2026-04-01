@@ -3,8 +3,7 @@ export const siteData = {
   enquiryEmail: "royalcinematic50@gmail.com",
   mainWhatsApp: "9921139862",
   socials: {
-    instagram:
-      "https://www.instagram.com/royal__cinematic_?igsh=Mm51Y3Q0Mnd4cHQ3",
+    instagram: "https://www.instagram.com/royal__cinematic_?igsh=Mm51Y3Q0Mnd4cHQ3",
     youtube: "https://youtube.com/@royal_cinematic1?si=WnY8WIjbGl2xVV6P",
   },
   team: [
@@ -12,18 +11,29 @@ export const siteData = {
       name: "Karan Bhange",
       role: "Lead Editor / Founder",
       phone: "9921139862",
-      insta:
-        "https://www.instagram.com/karan_bhange12?igsh=MWxoMzE1OTZocXMwaw==",
-      image:
-        "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?q=80&w=800&auto=format&fit=crop",
+      insta: "https://www.instagram.com/karan_bhange12?igsh=MWxoMzE1OTZocXMwaw==",
+      image: "/Royal-Cinematic-Karan-Bhange.jpeg",
     },
     {
       name: "Omi",
       role: "Creative Director",
       phone: "9175212419",
       insta: "https://www.instagram.com/_omii_2529?igsh=ZGM2NHA0dnJ6eGJu",
-      image:
-        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop",
+      image: "/Royal-Cinematic-omi.jpeg",
+    },
+  ],
+  portfolio: [
+    {
+      id: 1,
+      title: "Cinematic Reel 1",
+      video: "/Royal-Cinematic-video1.mp4",
+      instagram: "https://www.instagram.com/reel/DV4BaB7E3E7/?igsh=ZTBiaWJna3J3Ymsy",
+    },
+    {
+      id: 2,
+      title: "Cinematic Reel 2",
+      video: "/Royal-Cinematic-video2.mp4",
+      instagram: "https://www.instagram.com/reel/DWgxLLZDcee/?igsh=MXdocm1kYmVsaWZ5OA==",
     },
   ],
 };

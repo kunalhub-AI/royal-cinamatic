@@ -6,7 +6,6 @@ import Header from "@/components/layout/header";
 import HeroSection from "@/components/sections/hero";
 import ReelsSection from "@/components/sections/reels";
 import ServicesSection from "@/components/sections/services";
-import Footer from "@/components/layout/footer";
 import InquiryForm from "@/components/inquiry-form";
 
 function InquiryFormWithSearchParams({
@@ -41,7 +40,7 @@ function InquiryFormWithSearchParams({
 
 export default function Home() {
   const router = useRouter();
-  const [animationState, setAnimationState] = useState("typing");
+  const [animationState, setAnimationState] = useState<"typing" | "revealing" | "done">("typing");
 
   useEffect(() => {
     const revealDelay = 2500; // Start fading after typing + a small pause
@@ -79,7 +78,6 @@ export default function Home() {
         <ReelsSection animationState={animationState} />
         <ServicesSection onPlanSelect={handlePlanSelect} />
       </main>
-      <Footer />
       <Suspense fallback={null}>
         <InquiryFormWithSearchParams
           onOpenChange={handleSearchFormOpenChange}
