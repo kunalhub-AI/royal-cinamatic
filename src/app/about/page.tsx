@@ -3,6 +3,7 @@
 import { ArrowLeft, Instagram, MessageCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Header from "@/components/layout/header";
+import Footer from "@/components/layout/footer";
 import { siteData } from "@/siteData";
 
 const whatsappMessage = encodeURIComponent(
@@ -95,6 +96,7 @@ export default function AboutPage() {
           </section>
         </div>
       </main>
+      <Footer />
     </>
   );
 }

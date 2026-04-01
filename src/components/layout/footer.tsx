@@ -62,6 +62,12 @@ export default function Footer() {
                 <Youtube className="h-4 w-4 text-cyan-300 transition group-hover:text-red-600" />
                 YouTube
               </a>
+              <a
+                href="/about"
+                className="inline-flex items-center gap-2 transition hover:text-cyan-300"
+              >
+                About
+              </a>
             </div>
           </div>
         </div>
