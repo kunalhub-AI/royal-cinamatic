@@ -1,7 +1,6 @@
 "use server";
 
 import { headers } from "next/headers";
-import { suggestVideoConcepts } from "@/ai/flows/suggest-video-concepts";
 import { z } from "zod";
 import nodemailer from "nodemailer";
 
@@ -9,12 +8,13 @@ const submissionTracker = new Map<string, number[]>();
 const RATE_LIMIT_WINDOW_MS = 60 * 1000;
 const RATE_LIMIT_MAX_SUBMISSIONS = 2;
 
-function getClientIp() {
-  const forwardedFor = headers().get("x-forwarded-for");
+async function getClientIp() {
+  const currentHeaders = await headers();
+  const forwardedFor = currentHeaders.get("x-forwarded-for");
   if (forwardedFor) {
     return forwardedFor.split(",")[0].trim();
   }
-  return headers().get("x-real-ip") || "unknown";
+  return currentHeaders.get("x-real-ip") || "unknown";
 }
 
 const inquirySchema = z.object({
@@ -26,7 +26,13 @@ const inquirySchema = z.object({
     .optional()
     .or(z.literal("")),
   phone: z.string().optional(),
-  videoType: z.string().min(1, "Please select a video type."),
+  eventDate: z
+    .string()
+    .min(1, "Event date is required.")
+    .refine((value) => !Number.isNaN(Date.parse(value)), {
+      message: "Please select a valid event date.",
+    }),
+  addOns: z.array(z.string()).default([]),
   description: z
     .string()
     .min(10, "Please provide a brief description (min. 10 characters)."),
@@ -42,10 +48,10 @@ export async function submitInquiry(data: z.infer<typeof inquirySchema>) {
     };
   }
 
-  const { name, email, phone, videoType, description, planName } =
+  const { name, email, phone, addOns, eventDate, description, planName } =
     validatedFields.data;
 
-  const clientIp = getClientIp();
+  const clientIp = await getClientIp();
   const clientKey =
     clientIp !== "unknown" ? clientIp : email || phone || "anonymous";
   const now = Date.now();
@@ -66,6 +72,12 @@ export async function submitInquiry(data: z.infer<typeof inquirySchema>) {
   const user = process.env.EMAIL_SERVER_USER;
   const pass = process.env.EMAIL_SERVER_PASSWORD;
   const to = process.env.EMAIL_TO;
+
+  const formattedEventDate = new Date(eventDate).toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
 
   if (!user || !pass || !to) {
     console.error(
@@ -181,8 +193,18 @@ export async function submitInquiry(data: z.infer<typeof inquirySchema>) {
                         : ""
                     }
                     <tr>
-                        <td class="label">Video Type:</td>
-                        <td>${videoType}</td>
+                        <td class="label">Event Date:</td>
+                        <td>${formattedEventDate}</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Add-On Services:</td>
+                        <td>${
+                          addOns.length > 0
+                            ? addOns
+                                .map((item) => item.replace(/\n/g, "<br>"))
+                                .join("<br>")
+                            : "None"
+                        }</td>
                     </tr>
                 </table>
                 <h3>Project Description</h3>
@@ -215,22 +237,5 @@ export async function submitInquiry(data: z.infer<typeof inquirySchema>) {
       success: false,
       error: `Email provider error: ${errorMessage}`,
     };
-  }
-}
-
-export async function getAiConcept(videoType: string, description: string) {
-  if (!videoType || !description || description.length < 10) {
-    return {
-      error:
-        "Please select a video type and provide a description (min. 10 characters).",
-    };
-  }
-
-  try {
-    const result = await suggestVideoConcepts({ videoType, description });
-    return { concept: result.concept };
-  } catch (e) {
-    console.error(e);
-    return { error: "Failed to generate concept. Please try again." };
   }
 }

@@ -4,8 +4,8 @@ import { useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { getAiConcept, submitInquiry } from "@/app/actions";
-import { WandSparkles, Loader2 } from "lucide-react";
+import { submitInquiry } from "@/app/actions";
+import { ChevronDown, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import {
@@ -27,13 +27,35 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuCheckboxItem,
+} from "@/components/ui/dropdown-menu";
 import SubmissionSuccess from "./submission-success";
+
+const addOnOptions = [
+  {
+    value: "Thumbnail Design — ₹150 – ₹500",
+    label: "Thumbnail Design — ₹150 – ₹500",
+  },
+  {
+    value: "Script Assistance — ₹300 – ₹1,000",
+    label: "Script Assistance — ₹300 – ₹1,000",
+  },
+  {
+    value: "Extra Revisions — ₹500 – ₹1,500",
+    label: "Extra Revisions — ₹500 – ₹1,500",
+  },
+  {
+    value: "Fast Delivery (24–48 hrs) — +25% – 40%",
+    label: "Fast Delivery (24–48 hrs) — +25% – 40%",
+  },
+  {
+    value: "Motion Graphics Pack — Custom Quote",
+    label: "Motion Graphics Pack — Custom Quote",
+  },
+];
 
 const formSchema = z
   .object({
@@ -59,9 +81,13 @@ const formSchema = z
           }
         }
       }),
-    videoType: z
-      .string({ required_error: "Please select a video type." })
-      .min(1, "Please select a video type."),
+    eventDate: z
+      .string()
+      .min(1, "Please select an event date.")
+      .refine((value) => !Number.isNaN(Date.parse(value)), {
+        message: "Please choose a valid date.",
+      }),
+    addOns: z.array(z.string()).default([]),
     description: z
       .string()
       .min(10, "Description must be at least 10 characters."),
@@ -82,7 +108,6 @@ export default function InquiryForm({
   onOpenChange,
   planName,
 }: InquiryFormProps) {
-  const [isAiLoading, startAiTransition] = useTransition();
   const [isSubmitting, startSubmitTransition] = useTransition();
   const [isSuccess, setIsSuccess] = useState(false);
   const [submitTimestamps, setSubmitTimestamps] = useState<number[]>([]);
@@ -91,6 +116,7 @@ export default function InquiryForm({
   );
   const isRateLimited = recentSubmissions.length >= 5;
   const { toast } = useToast();
+  const today = new Date().toISOString().split("T")[0];
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -98,39 +124,11 @@ export default function InquiryForm({
       name: "",
       email: "",
       phone: "",
-      videoType: "",
+      eventDate: today,
+      addOns: [],
       description: "",
     },
   });
-
-  const handleAiSuggest = () => {
-    const { videoType, description } = form.getValues();
-    if (!videoType || description.length < 10) {
-      toast({
-        variant: "destructive",
-        title: "Missing Information",
-        description:
-          "Please select a video type and write a short description (min. 10 characters) first.",
-      });
-      return;
-    }
-    startAiTransition(async () => {
-      const result = await getAiConcept(videoType, description);
-      if (result.concept) {
-        const currentDescription = form.getValues("description");
-        form.setValue(
-          "description",
-          `${currentDescription}\\n\\n---\\nAI Suggestion:\\n${result.concept}`
-        );
-      } else if (result.error) {
-        toast({
-          variant: "destructive",
-          title: "AI Error",
-          description: result.error,
-        });
-      }
-    });
-  };
 
   const onSubmit = (values: z.infer<typeof formSchema>) => {
     const now = Date.now();
@@ -238,35 +236,83 @@ export default function InquiryForm({
                 />
                 <FormField
                   control={form.control}
-                  name="videoType"
+                  name="eventDate"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Type of Video</FormLabel>
-                      <Select
-                        onValueChange={field.onChange}
-                        defaultValue={field.value}
-                      >
-                        <FormControl>
-                          <SelectTrigger>
-                            <SelectValue placeholder="Select a video type" />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          <SelectItem value="Commercial">Commercial</SelectItem>
-                          <SelectItem value="Event">Event</SelectItem>
-                          <SelectItem value="Short Film">Short Film</SelectItem>
-                          <SelectItem value="Music Video">
-                            Music Video
-                          </SelectItem>
-                          <SelectItem value="Documentary">
-                            Documentary
-                          </SelectItem>
-                          <SelectItem value="Social Media Content">
-                            Social Media Content
-                          </SelectItem>
-                        </SelectContent>
-                      </Select>
+                      <FormLabel>Event Date</FormLabel>
+                      <FormDescription>
+                        Choose the date of your event so we can plan the
+                        schedule.
+                      </FormDescription>
+                      <FormControl>
+                        <Input
+                          type="date"
+                          min={today}
+                          {...field}
+                          value={field.value || today}
+                        />
+                      </FormControl>
                       <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="addOns"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Add-On Services</FormLabel>
+                      <FormDescription>
+                        Select one or more add-on services for your project.
+                      </FormDescription>
+                      <FormControl>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button
+                              variant="outline"
+                              className="w-full justify-between text-left"
+                            >
+                              <span className="truncate">
+                                {field.value?.length
+                                  ? `${field.value.length} selected`
+                                  : "Select add-on services"}
+                              </span>
+                              <ChevronDown className="h-4 w-4 opacity-50" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent
+                            align="start"
+                            className="w-full max-w-xl"
+                          >
+                            {addOnOptions.map((option) => {
+                              const isSelected = field.value?.includes(
+                                option.value
+                              );
+                              return (
+                                <DropdownMenuCheckboxItem
+                                  key={option.value}
+                                  checked={isSelected}
+                                  onCheckedChange={(checked) => {
+                                    const currentValues = field.value || [];
+                                    const nextValues = checked
+                                      ? [...currentValues, option.value]
+                                      : currentValues.filter(
+                                          (value) => value !== option.value
+                                        );
+                                    field.onChange(nextValues);
+                                  }}
+                                >
+                                  {option.label}
+                                </DropdownMenuCheckboxItem>
+                              );
+                            })}
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </FormControl>
+                      <FormMessage />
+                      <p className="mt-2 text-sm text-muted-foreground">
+                        Open the menu and toggle services with the checkbox.
+                      </p>
                     </FormItem>
                   )}
                 />
