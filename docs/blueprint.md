@@ -1,4 +1,4 @@
-# **App Name**: ReelFolio Studio
+# **App Name**: Royal Cinematic
 
 ## Core Features:
 

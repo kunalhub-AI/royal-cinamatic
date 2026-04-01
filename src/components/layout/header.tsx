@@ -6,7 +6,9 @@ export default function Header() {
       <div className="container flex h-14 items-center">
         <a href="/" className="flex items-center gap-2">
           <Film className="h-6 w-6 text-primary" />
-          <span className="font-headline text-lg font-bold">ReelFolio Studio</span>
+          <span className="font-headline text-lg font-bold">
+            Royal Cinematic
+          </span>
         </a>
       </div>
     </header>

@@ -1,10 +1,51 @@
+import { siteConfig } from "@/lib/siteConfig";
+
 export default function Footer() {
   return (
-    <footer className="border-t">
-      <div className="container flex h-14 items-center justify-center">
-        <p className="text-sm text-muted-foreground">
-          &copy; {new Date().getFullYear()} ReelFolio Studio. All rights reserved.
-        </p>
+    <footer className="border-t border-white/10 bg-slate-950/90 text-slate-300">
+      <div className="container mx-auto px-4 py-14">
+        <div className="grid gap-10 md:grid-cols-3">
+          <div className="space-y-4">
+            <p className="text-lg font-semibold text-white">Royal Cinematic</p>
+            <p className="max-w-sm text-sm leading-6 text-slate-400">
+              Premium short-form and brand editing for creators, startups, and
+              agencies that want cinematic content fast.
+            </p>
+          </div>
+
+          <div className="space-y-4">
+            <p className="text-sm uppercase tracking-[0.3em] text-cyan-300">
+              Contact
+            </p>
+            <div className="space-y-2 text-sm text-slate-300">
+              <p>{siteConfig.enquiryEmail}</p>
+              {siteConfig.contactNumbers.map((number) => (
+                <p key={number}>{number}</p>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            <p className="text-sm uppercase tracking-[0.3em] text-cyan-300">
+              Quick Links
+            </p>
+            <div className="space-y-2 text-sm text-slate-300">
+              <a href="/" className="block hover:text-white">
+                Home
+              </a>
+              <a href="/" className="block hover:text-white">
+                Services
+              </a>
+              <a href="/about" className="block hover:text-white">
+                About
+              </a>
+            </div>
+          </div>
+        </div>
+        <div className="mt-10 border-t border-white/10 pt-6 text-center text-[0.85rem] text-slate-500">
+          &copy; {new Date().getFullYear()} Royal Cinematic. All rights
+          reserved.
+        </div>
       </div>
     </footer>
   );
