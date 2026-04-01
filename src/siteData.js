@@ -10,7 +10,7 @@ export const siteData = {
   team: [
     {
       name: "Karan Bhange",
-      role: "cinematographer",
+      role: "cinematographer ",
       phone: "9921139862",
       insta:
         "https://www.instagram.com/karan_bhange12?igsh=MWxoMzE1OTZocXMwaw==",
