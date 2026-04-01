@@ -40,7 +40,9 @@ function InquiryFormWithSearchParams({
 
 export default function Home() {
   const router = useRouter();
-  const [animationState, setAnimationState] = useState<"typing" | "revealing" | "done">("typing");
+  const [animationState, setAnimationState] = useState<
+    "typing" | "revealing" | "done"
+  >("typing");
 
   useEffect(() => {
     const revealDelay = 2500; // Start fading after typing + a small pause
