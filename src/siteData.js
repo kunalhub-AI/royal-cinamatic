@@ -2,6 +2,7 @@ export const siteData = {
   brandName: "Royal Cinematic",
   enquiryEmail: "royalcinematic50@gmail.com",
   mainWhatsApp: "9921139862",
+  mainWhatsApp2: "9175212419",
   socials: {
     instagram:
       "https://www.instagram.com/royal__cinematic_?igsh=Mm51Y3Q0Mnd4cHQ3",

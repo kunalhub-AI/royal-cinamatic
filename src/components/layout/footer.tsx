@@ -35,6 +35,14 @@ export default function Footer() {
               >
                 +91 {siteData.mainWhatsApp}
               </a>
+              <a
+                href={`https://wa.me/91${siteData.mainWhatsApp2}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block hover:text-cyan-300"
+              >
+                +91 {siteData.mainWhatsApp2}
+              </a>
             </div>
           </div>
 
