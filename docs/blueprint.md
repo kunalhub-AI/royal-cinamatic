@@ -1,4 +1,4 @@
-# **App Name**: Royal Cinematic
+# **App Name**:Royal VISUAL AND ADS
 
 ## Core Features:
 
