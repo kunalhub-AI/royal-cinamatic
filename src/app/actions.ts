@@ -214,7 +214,7 @@ export async function submitInquiry(data: z.infer<typeof inquirySchema>) {
             </div>
         </div>
         <div class="footer">
-            Royal Cinematic
+            Royal VISUAL and ADS
         </div>
     </body>
     </html>
@@ -222,7 +222,7 @@ export async function submitInquiry(data: z.infer<typeof inquirySchema>) {
 
   try {
     await transporter.sendMail({
-      from: `"Royal Cinematic Inquiry" <${user}>`,
+      from: `"Royal VISUAL and ADS Inquiry" <${user}>`,
       to: to,
       ...(email ? { replyTo: email } : {}),
       subject: `New Project Inquiry: ${planName} from ${name}`,

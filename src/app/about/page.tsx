@@ -6,7 +6,7 @@ import Header from "@/components/layout/header";
 import { siteData } from "@/siteData";
 
 const whatsappMessage = encodeURIComponent(
-  "Hi Royal Cinematic, I'm interested in your video editing services!"
+  "Hi Royal VISUAL and ADS, I'm interested in your video editing services!"
 );
 
 export default function AboutPage() {
@@ -35,7 +35,7 @@ export default function AboutPage() {
               Cinematic editing for creators who demand premium storytelling.
             </h1>
             <p className="max-w-3xl text-slate-400 sm:text-lg">
-              Royal Cinematic is a team of editors and storytellers who turn
+              Royal VISUAL and ADS is a team of editors and storytellers who turn
               short-form and brand video into polished, attention-grabbing work.
               From viral reels to premium campaign edits, we help creators and
               brands move faster without sacrificing cinematic quality.

@@ -5,7 +5,7 @@ import Footer from "@/components/layout/footer";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 
 export const metadata: Metadata = {
-  title: "Royal Cinematic",
+  title: "Royal VISUAL and ADS",
   description: "A portfolio for the modern cinematographer.",
 };
 

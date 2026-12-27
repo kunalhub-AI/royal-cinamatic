@@ -71,7 +71,7 @@ export default function HeroSection({ animationState }: HeroSectionProps) {
               animationState === 'typing' && "border-r-4 animate-typing-hero"
             )}
           >
-          Royal Cinematic
+          Royal VISUAL and ADS
           </h1>
           <div className={cn(
             "space-y-6 transition-opacity duration-1000 delay-500",

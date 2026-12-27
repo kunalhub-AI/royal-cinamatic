@@ -345,7 +345,7 @@ export default function ServicesSection({
                         className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-cyan-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition-all duration-300 hover:bg-cyan-400 hover:shadow-[0_20px_40px_rgba(6,182,212,0.18)]"
                       >
                         <a
-                          href="https://wa.me/919921139862?text=Hi%20Royal%20Cinematic,%20I'm%20interested%20in%20your%20graphic%20design%20services!"
+                          href="https://wa.me/919921139862?text=Hi%20Royal%20VISUAL%20and%20ADS,%20I'm%20interested%20in%20your%20graphic%20design%20services!"
                           target="_blank"
                           rel="noreferrer"
                         >

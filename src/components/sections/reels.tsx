@@ -33,7 +33,7 @@ export default function ReelsSection({ animationState }: ReelsSectionProps) {
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
             A collection of cinematic reels using local video previews from the
-            Royal Cinematic portfolio.
+            Royal VISUAL and ADS portfolio.
           </p>
         </div>
 
@@ -81,7 +81,7 @@ export default function ReelsSection({ animationState }: ReelsSectionProps) {
                     <Film className="h-5 w-5 text-cyan-300" />
                   </div>
                   <CardDescription className="mt-3 text-sm text-slate-400">
-                    Preview the cinematic style of Royal Cinematic with vertical
+                    Preview the cinematic style of Royal VISUAL and ADS with vertical
                     reel-ready edits.
                   </CardDescription>
                   <div className="mt-4 flex items-center justify-between gap-3">

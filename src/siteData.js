@@ -1,5 +1,5 @@
 export const siteData = {
-  brandName: "Royal Cinematic",
+  brandName: "Royal VISUAL and ADS",
   enquiryEmail: "royalcinematic01@gmail.com",
   mainWhatsApp: "9921139862",
   mainWhatsApp2: "9175212419",
