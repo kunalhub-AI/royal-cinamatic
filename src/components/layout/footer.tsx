@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Instagram, Youtube } from "lucide-react";
 import { siteData } from "@/siteData";
 
@@ -70,12 +71,12 @@ export default function Footer() {
                 <Youtube className="h-4 w-4 text-cyan-300 transition group-hover:text-red-600" />
                 YouTube
               </a>
-              <a
+              <Link
                 href="/about"
                 className="inline-flex items-center gap-2 transition hover:text-cyan-300"
               >
                 About
-              </a>
+              </Link>
             </div>
           </div>
         </div>
