@@ -61,7 +61,7 @@ export default function AboutPage() {
                 <article className="group flex h-full flex-col border border-white/10 bg-[#0a0a0a] transition-all duration-500 hover:border-[#E11D2E]/60 hover:shadow-[0_0_40px_rgba(225,29,46,0.12)]">
                   <div className="flex items-center justify-between border-b border-dashed border-white/10 px-6 py-3.5">
                     <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#E11D2E]">
-                      0{index + 1} / {member.role}
+                      0{index + 1}
                     </span>
                     <span className="h-1.5 w-8 bg-[#E11D2E]/70" />
                   </div>
@@ -76,22 +76,13 @@ export default function AboutPage() {
                   </div>
 
                   <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
-                    <div className="space-y-4">
-                      <div>
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#E11D2E]">
-                          {member.role}
-                        </p>
-                        <h2 className="font-display mt-2 text-3xl uppercase tracking-[0.03em] text-white sm:text-4xl">
-                          {member.name}
-                        </h2>
-                      </div>
-                      <p className="text-sm leading-7 text-neutral-400">
-                        {member.name} brings a sharp creative edge, thoughtful
-                        direction, and fast execution to every edit.
-                      </p>
+                    <div>
+                      <h2 className="font-display text-3xl uppercase tracking-[0.03em] text-white sm:text-4xl">
+                        {member.name}
+                      </h2>
                     </div>
 
-                    <div className="mt-8 flex flex-col gap-3 border-t border-dashed border-white/10 pt-6 sm:flex-row">
+                    <div className="mt-6 flex flex-col gap-3 border-t border-dashed border-white/10 pt-6 sm:flex-row">
                       <a
                         href={member.insta}
                         target="_blank"
