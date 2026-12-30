@@ -8,6 +8,7 @@ import ReelsSection from "@/components/sections/reels";
 import ServicesSection from "@/components/sections/services";
 import InquiryForm from "@/components/inquiry-form";
 import IntroVideo from "@/components/intro-video";
+import { useSound } from "@/components/sound-provider";
 
 let hasPlayedIntroInSession = false;
 
@@ -43,16 +44,23 @@ function InquiryFormWithSearchParams({
 
 export default function Home() {
   const router = useRouter();
+  const { setIntroActive } = useSound();
   const [shouldRenderIntro] = useState(() => !hasPlayedIntroInSession);
   const [introFinished, setIntroFinished] = useState(hasPlayedIntroInSession);
   const [animationState, setAnimationState] = useState<
     "typing" | "revealing" | "done"
   >(hasPlayedIntroInSession ? "done" : "typing");
 
+  useEffect(() => {
+    setIntroActive(!introFinished);
+    return () => setIntroActive(false);
+  }, [introFinished, setIntroActive]);
+
   const handleIntroComplete = useCallback(() => {
     hasPlayedIntroInSession = true;
     setIntroFinished(true);
-  }, []);
+    setIntroActive(false);
+  }, [setIntroActive]);
 
   useEffect(() => {
     if (!introFinished) return;

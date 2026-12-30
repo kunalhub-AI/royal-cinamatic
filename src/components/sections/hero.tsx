@@ -1,10 +1,12 @@
 "use client";
 
+import { useEffect } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { ArrowDown } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useSound } from "@/components/sound-provider";
 
 type HeroSectionProps = {
   animationState: "typing" | "revealing" | "done";
@@ -12,8 +14,16 @@ type HeroSectionProps = {
 
 export default function HeroSection({ animationState }: HeroSectionProps) {
   const heroImage = PlaceHolderImages.find((img) => img.id === "hero-banner");
+  const { playSound } = useSound();
+
+  useEffect(() => {
+    if (animationState === "revealing") {
+      playSound("heroWhoosh");
+    }
+  }, [animationState, playSound]);
 
   const handleScroll = () => {
+    playSound("exploreCta");
     const servicesSection = document.getElementById("services");
     if (servicesSection) {
       servicesSection.scrollIntoView({ behavior: "smooth" });

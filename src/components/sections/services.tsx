@@ -1,7 +1,11 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { siteData } from "@/siteData";
 import { ArrowRight, Clapperboard, Sparkles } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
+import { useSound } from "@/components/sound-provider";
 
 type ServicesSectionProps = {
   onPlanSelect: (planName: string) => void;
@@ -95,8 +99,29 @@ const videoContentPackage = {
 export default function ServicesSection({
   onPlanSelect,
 }: ServicesSectionProps) {
+  const { playSound } = useSound();
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const hasPlayedSweep = useRef(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !hasPlayedSweep.current) {
+          hasPlayedSweep.current = true;
+          playSound("sectionSweep");
+        }
+      },
+      { threshold: 0.15 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [playSound]);
+
   return (
     <section
+      ref={sectionRef}
       id="services"
       className="relative border-b border-dashed border-white/10 bg-[#070707] py-20 text-white md:py-28"
     >
@@ -124,6 +149,7 @@ export default function ServicesSection({
             return (
               <div
                 key={item.title}
+                onMouseEnter={() => playSound("serviceCard", 0)}
                 className="group relative overflow-hidden border border-white/10 bg-[#0c0c0c] p-6 transition-all duration-500 hover:border-[#E11D2E]/60 hover:shadow-[0_0_45px_rgba(225,29,46,0.14)] sm:p-10"
               >
                 <div className="absolute inset-x-0 top-0 h-[2px] bg-[#E11D2E]" />
@@ -161,7 +187,10 @@ export default function ServicesSection({
                   </div>
                   <Button
                     className="group inline-flex items-center justify-center gap-2 rounded-none bg-[#E11D2E] px-7 py-6 text-xs font-bold uppercase tracking-[0.22em] text-white transition-all duration-300 hover:bg-[#c81625]"
-                    onClick={() => onPlanSelect(item.title)}
+                    onClick={() => {
+                      playSound("navConfirm");
+                      onPlanSelect(item.title);
+                    }}
                   >
                     Book Reel
                     <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -193,6 +222,7 @@ export default function ServicesSection({
               return (
                 <Reveal key={category.title} delay={idx * 90}>
                   <div
+                    onMouseEnter={() => playSound("creativeChime", idx)}
                     className={`group relative flex h-full flex-col border ${
                       category.highlight
                         ? "border-[#E11D2E]/50 bg-[#0d0a0b]"
@@ -262,6 +292,7 @@ export default function ServicesSection({
                           )}`}
                           target="_blank"
                           rel="noreferrer"
+                          onClick={() => playSound("orderSweep")}
                         >
                           Order Now
                           <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -291,7 +322,10 @@ export default function ServicesSection({
           </Reveal>
 
           <Reveal delay={120} className="mx-auto mt-10 max-w-3xl">
-            <div className="group relative overflow-hidden border border-[#E11D2E]/50 bg-[#0b0b0b] p-7 transition-all duration-500 hover:border-[#E11D2E] hover:shadow-[0_0_50px_rgba(225,29,46,0.18)] sm:p-10">
+            <div
+              onMouseEnter={() => playSound("serviceCard", 4)}
+              className="group relative overflow-hidden border border-[#E11D2E]/50 bg-[#0b0b0b] p-7 transition-all duration-500 hover:border-[#E11D2E] hover:shadow-[0_0_50px_rgba(225,29,46,0.18)] sm:p-10"
+            >
               <div className="absolute inset-x-0 top-0 h-[3px] bg-[#E11D2E]" />
               <div
                 className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full opacity-20 blur-[90px]"
@@ -324,7 +358,10 @@ export default function ServicesSection({
               <div className="relative z-10 mt-8 border-t border-dashed border-white/10 pt-7">
                 <Button
                   className="group inline-flex w-full items-center justify-center gap-2 rounded-none bg-[#E11D2E] px-6 py-6 text-xs font-bold uppercase tracking-[0.24em] text-white shadow-[0_0_25px_rgba(225,29,46,0.25)] transition-all duration-300 hover:bg-[#c81625] hover:shadow-[0_0_35px_rgba(225,29,46,0.4)]"
-                  onClick={() => onPlanSelect(videoContentPackage.title)}
+                  onClick={() => {
+                    playSound("packageConfirm");
+                    onPlanSelect(videoContentPackage.title);
+                  }}
                 >
                   Choose Package
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

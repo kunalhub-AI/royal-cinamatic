@@ -3,6 +3,7 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import Footer from "@/components/layout/footer";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
+import { SoundProvider } from "@/components/sound-provider";
 
 export const metadata: Metadata = {
   title: "ROYAL VISUALS & ADS",
@@ -29,10 +30,12 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased bg-[#050505] text-white selection:bg-[#E11D2E] selection:text-white">
-        {children}
-        <Footer />
-        <Toaster />
-        <WhatsAppButton />
+        <SoundProvider>
+          {children}
+          <Footer />
+          <Toaster />
+          <WhatsAppButton />
+        </SoundProvider>
       </body>
     </html>
   );

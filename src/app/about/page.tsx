@@ -1,10 +1,12 @@
 "use client";
 
+import { useEffect } from "react";
 import { ArrowLeft, Instagram, MessageCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Header from "@/components/layout/header";
 import { siteData } from "@/siteData";
 import { Reveal } from "@/components/ui/reveal";
+import { useSound } from "@/components/sound-provider";
 
 const whatsappMessage = encodeURIComponent(
   "Hi ROYAL VISUALS & ADS, I'm interested in your video editing services!"
@@ -12,6 +14,11 @@ const whatsappMessage = encodeURIComponent(
 
 export default function AboutPage() {
   const router = useRouter();
+  const { playSound } = useSound();
+
+  useEffect(() => {
+    playSound("sectionSweep");
+  }, [playSound]);
 
   return (
     <>
@@ -23,7 +30,10 @@ export default function AboutPage() {
         <div className="container relative z-10 mx-auto px-4 py-12 pt-16 md:py-20">
           <button
             type="button"
-            onClick={() => router.back()}
+            onClick={() => {
+              playSound("navClick");
+              router.back();
+            }}
             className="inline-flex items-center gap-2 border border-white/15 bg-white/[0.03] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-neutral-300 transition-colors hover:border-[#E11D2E] hover:text-white"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
@@ -66,7 +76,10 @@ export default function AboutPage() {
                     <span className="h-1.5 w-8 bg-[#E11D2E]/70" />
                   </div>
 
-                  <div className="relative overflow-hidden bg-black">
+                  <div
+                    onMouseEnter={() => playSound("shutter")}
+                    className="relative overflow-hidden bg-black"
+                  >
                     <img
                       src={member.image}
                       alt={member.name}
@@ -87,6 +100,7 @@ export default function AboutPage() {
                         href={member.insta}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() => playSound("socialClick")}
                         className="inline-flex w-full items-center justify-center gap-2 border border-white/15 bg-white/[0.03] px-4 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-white transition-all duration-300 hover:border-white hover:bg-white hover:text-black"
                       >
                         <Instagram className="h-4 w-4" />
@@ -96,6 +110,7 @@ export default function AboutPage() {
                         href={`${siteData.whatsappUrl}?text=${whatsappMessage}`}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() => playSound("contactNotify")}
                         className="inline-flex w-full items-center justify-center gap-2 bg-[#E11D2E] px-4 py-3 text-xs font-bold uppercase tracking-[0.2em] text-white transition-all duration-300 hover:bg-[#c81625]"
                       >
                         <MessageCircle className="h-4 w-4" />
@@ -117,6 +132,7 @@ export default function AboutPage() {
               <div className="space-y-4">
                 <a
                   href={`mailto:${siteData.enquiryEmail}`}
+                  onClick={() => playSound("contactNotify")}
                   className="font-display block break-all text-2xl uppercase tracking-[0.02em] text-neutral-400 transition-colors duration-300 hover:text-white sm:text-4xl md:text-5xl lg:text-6xl"
                 >
                   {siteData.enquiryEmail}
@@ -125,6 +141,7 @@ export default function AboutPage() {
                   href={siteData.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => playSound("contactNotify")}
                   className="font-display block text-3xl uppercase tracking-[0.02em] text-[#E11D2E] transition-opacity duration-300 hover:opacity-85 sm:text-5xl md:text-6xl lg:text-7xl"
                 >
                   {siteData.mainWhatsAppDisplay}

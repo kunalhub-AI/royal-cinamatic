@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { submitInquiry } from "@/app/actions";
 import { siteData } from "@/siteData";
+import { useSound } from "@/components/sound-provider";
 import { ChevronDown, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
@@ -117,6 +118,7 @@ export default function InquiryForm({
   );
   const isRateLimited = recentSubmissions.length >= 5;
   const { toast } = useToast();
+  const { playSound } = useSound();
   const today = new Date().toISOString().split("T")[0];
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -157,6 +159,7 @@ export default function InquiryForm({
       `Description: ${values.description}`,
     ].filter(Boolean);
 
+    playSound("contactNotify");
     const whatsappUrl = `${siteData.whatsappUrl}?text=${encodeURIComponent(lines.join("\n"))}`;
     const popup = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
     if (!popup) {

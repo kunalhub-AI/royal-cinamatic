@@ -1,8 +1,13 @@
+"use client";
+
 import Link from "next/link";
 import { Instagram, Youtube } from "lucide-react";
 import { siteData } from "@/siteData";
+import { useSound } from "@/components/sound-provider";
 
 export default function Footer() {
+  const { playSound } = useSound();
+
   return (
     <footer className="relative border-t border-dashed border-white/10 bg-[#050505] text-neutral-300">
       <div className="cinema-grid-bg pointer-events-none absolute inset-0 opacity-35" />
@@ -37,6 +42,7 @@ export default function Footer() {
               href={siteData.socials.instagram}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => playSound("socialClick")}
               className="inline-flex items-center gap-2.5 border border-white/10 bg-white/[0.02] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-white transition-all duration-300 hover:border-[#E11D2E] hover:bg-[#E11D2E]"
             >
               <Instagram className="h-4 w-4" />
@@ -46,6 +52,7 @@ export default function Footer() {
               href={siteData.socials.youtube}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => playSound("socialClick")}
               className="inline-flex items-center gap-2.5 border border-white/10 bg-white/[0.02] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-white transition-all duration-300 hover:border-[#E11D2E] hover:bg-[#E11D2E]"
             >
               <Youtube className="h-4 w-4" />
@@ -53,6 +60,7 @@ export default function Footer() {
             </a>
             <Link
               href="/about"
+              onClick={() => playSound("navConfirm")}
               className="inline-flex items-center gap-2.5 border border-white/10 bg-white/[0.02] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-neutral-300 transition-all duration-300 hover:border-white hover:text-white"
             >
               About

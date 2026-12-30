@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Film, Instagram, Volume2, VolumeX } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { siteData } from "@/siteData";
 import { Reveal } from "@/components/ui/reveal";
+import { useSound } from "@/components/sound-provider";
 
 type ReelsSectionProps = {
   animationState: "typing" | "revealing" | "done";
@@ -12,9 +13,34 @@ type ReelsSectionProps = {
 
 export default function ReelsSection({ animationState }: ReelsSectionProps) {
   const [activeVideoId, setActiveVideoId] = useState<number | null>(null);
+  const { playSound, setVideoAudioActive } = useSound();
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const hasPlayedSectionSweep = useRef(false);
+
+  useEffect(() => {
+    setVideoAudioActive(activeVideoId !== null);
+    return () => setVideoAudioActive(false);
+  }, [activeVideoId, setVideoAudioActive]);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !hasPlayedSectionSweep.current) {
+          hasPlayedSectionSweep.current = true;
+          playSound("sectionSweep");
+        }
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [playSound]);
 
   return (
     <section
+      ref={sectionRef}
       id="reels"
       className="relative border-b border-dashed border-white/10 bg-[#050505] py-20 md:py-28"
     >
@@ -46,7 +72,10 @@ export default function ReelsSection({ animationState }: ReelsSectionProps) {
 
             return (
               <Reveal key={item.id} delay={index * 120}>
-                <article className="group flex h-full flex-col border border-white/10 bg-[#0a0a0a] transition-all duration-500 hover:border-[#E11D2E]/50 hover:shadow-[0_0_40px_rgba(225,29,46,0.12)]">
+                <article
+                  onMouseEnter={() => playSound("videoWhoosh")}
+                  className="group flex h-full flex-col border border-white/10 bg-[#0a0a0a] transition-all duration-500 hover:border-[#E11D2E]/50 hover:shadow-[0_0_40px_rgba(225,29,46,0.12)]"
+                >
                   {/* Editorial Top Bar */}
                   <div className="flex items-center justify-between border-b border-dashed border-white/10 px-5 py-3.5">
                     <div className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-neutral-300">
@@ -83,9 +112,11 @@ export default function ReelsSection({ animationState }: ReelsSectionProps) {
 
                     <button
                       type="button"
-                      onClick={() =>
-                        setActiveVideoId(isUnmuted ? null : item.id)
-                      }
+                      onClick={() => {
+                        const nextId = isUnmuted ? null : item.id;
+                        playSound("videoToggle", nextId ? 1 : 0);
+                        setActiveVideoId(nextId);
+                      }}
                       className="absolute bottom-4 left-4 inline-flex items-center gap-2 border border-white/20 bg-[#050505]/85 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-sm transition-colors hover:border-[#E11D2E] hover:bg-[#E11D2E]"
                     >
                       {isUnmuted ? (
@@ -121,6 +152,7 @@ export default function ReelsSection({ animationState }: ReelsSectionProps) {
                         href={item.instagram}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() => playSound("shutter")}
                         className="inline-flex items-center gap-2.5 border border-white/15 bg-white/[0.03] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-white transition-all duration-300 hover:border-[#E11D2E] hover:bg-[#E11D2E]"
                       >
                         <Instagram className="h-3.5 w-3.5" />
