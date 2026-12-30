@@ -1,5 +1,5 @@
 export const siteConfig = {
-  contactNumbers: ["9175212419", "9921139862"],
+  contactNumbers: ["9175212419"],
   enquiryEmail: "royalcinematic01@gmail.com",
   aboutImage1: "",
   aboutImage2: "",

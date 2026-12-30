@@ -1,8 +1,8 @@
 export const siteData = {
   brandName: "Royal VISUAL and ADS",
   enquiryEmail: "royalcinematic01@gmail.com",
-  mainWhatsApp: "9921139862",
-  mainWhatsApp2: "9175212419",
+  mainWhatsApp: "9175212419",
+  mainWhatsAppDisplay: "+91 91752 12419",
   socials: {
     instagram:
       "https://www.instagram.com/royal__cinematic_?igsh=Mm51Y3Q0Mnd4cHQ3",
@@ -16,7 +16,7 @@ export const siteData = {
     {
       name: "Karan Bhange",
       role: "cinematographer ",
-      phone: "9921139862",
+      phone: "9175212419",
       insta:
         "https://www.instagram.com/karan_bhange12?igsh=MWxoMzE1OTZocXMwaw==",
       image:

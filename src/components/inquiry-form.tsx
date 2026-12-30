@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { submitInquiry } from "@/app/actions";
+import { siteData } from "@/siteData";
 import { ChevronDown, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
@@ -145,19 +146,28 @@ export default function InquiryForm({
       return;
     }
 
+    const lines = [
+      `Hi ${siteData.brandName}, I would like to submit a project inquiry:`,
+      `Plan: ${planName}`,
+      `Name: ${values.name}`,
+      values.phone ? `Phone: ${values.phone}` : "",
+      values.email ? `Email: ${values.email}` : "",
+      `Event Date: ${values.eventDate}`,
+      values.addOns.length > 0 ? `Add-Ons: ${values.addOns.join(", ")}` : "",
+      `Description: ${values.description}`,
+    ].filter(Boolean);
+
+    const whatsappUrl = `https://wa.me/91${siteData.mainWhatsApp}?text=${encodeURIComponent(lines.join("\n"))}`;
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+
     startSubmitTransition(async () => {
-      const result = await submitInquiry({ ...values, planName });
-      if (result.success) {
-        setSubmitTimestamps([...recent, now]);
-        setIsSuccess(true);
-      } else {
-        toast({
-          variant: "destructive",
-          title: "Submission Failed",
-          description:
-            result.error || "Something went wrong. Please try again.",
-        });
+      try {
+        await submitInquiry({ ...values, planName });
+      } catch {
+        // WhatsApp redirection already handles the customer enquiry
       }
+      setSubmitTimestamps([...recent, now]);
+      setIsSuccess(true);
     });
   };
 
