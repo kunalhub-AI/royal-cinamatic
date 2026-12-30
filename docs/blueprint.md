@@ -1,4 +1,4 @@
-# **App Name**: Royal VISUAL and ADS
+# **App Name**: ROYAL VISUALS & ADS
 
 ## Core Features:
 

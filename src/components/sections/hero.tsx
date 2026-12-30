@@ -78,7 +78,7 @@ export default function HeroSection({ animationState }: HeroSectionProps) {
               : "translate-y-0 opacity-100"
           )}
         >
-          Royal VISUAL and ADS
+          ROYAL VISUALS &amp; ADS
         </h1>
 
         <div

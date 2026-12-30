@@ -7,7 +7,7 @@ import { siteData } from "@/siteData";
 import { Reveal } from "@/components/ui/reveal";
 
 const whatsappMessage = encodeURIComponent(
-  "Hi Royal VISUAL and ADS, I'm interested in your video editing services!"
+  "Hi ROYAL VISUALS & ADS, I'm interested in your video editing services!"
 );
 
 export default function AboutPage() {
@@ -44,7 +44,7 @@ export default function AboutPage() {
             <Reveal delay={120} className="lg:col-span-5">
               <div className="border-l-2 border-[#E11D2E] pl-6">
                 <p className="text-sm leading-7 text-neutral-400 sm:text-base">
-                  Royal VISUAL and ADS is a team of editors and storytellers who
+                  ROYAL VISUALS &amp; ADS is a team of editors and storytellers who
                   turn short-form and brand video into polished,
                   attention-grabbing work. From viral reels to premium campaign
                   edits, we help creators and brands move faster without

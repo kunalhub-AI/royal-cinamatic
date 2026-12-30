@@ -35,7 +35,7 @@ export default function ReelsSection({ animationState }: ReelsSectionProps) {
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-neutral-400 sm:text-base">
             A collection of cinematic reels using local video previews from the
-            Royal VISUAL and ADS portfolio.
+            ROYAL VISUALS &amp; ADS portfolio.
           </p>
         </Reveal>
 
@@ -111,7 +111,7 @@ export default function ReelsSection({ animationState }: ReelsSectionProps) {
                         <Film className="h-4 w-4 text-[#E11D2E]" />
                       </div>
                       <p className="mt-3 text-sm leading-6 text-neutral-400">
-                        Preview the cinematic style of Royal VISUAL and ADS with
+                        Preview the cinematic style of ROYAL VISUALS &amp; ADS with
                         vertical reel-ready edits.
                       </p>
                     </div>

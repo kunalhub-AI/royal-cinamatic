@@ -1,12 +1,15 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { useState, useEffect, Suspense, useCallback } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Header from "@/components/layout/header";
 import HeroSection from "@/components/sections/hero";
 import ReelsSection from "@/components/sections/reels";
 import ServicesSection from "@/components/sections/services";
 import InquiryForm from "@/components/inquiry-form";
+import IntroVideo from "@/components/intro-video";
+
+let hasPlayedIntroInSession = false;
 
 function InquiryFormWithSearchParams({
   onOpenChange,
@@ -40,12 +43,21 @@ function InquiryFormWithSearchParams({
 
 export default function Home() {
   const router = useRouter();
+  const [shouldRenderIntro] = useState(() => !hasPlayedIntroInSession);
+  const [introFinished, setIntroFinished] = useState(hasPlayedIntroInSession);
   const [animationState, setAnimationState] = useState<
     "typing" | "revealing" | "done"
-  >("typing");
+  >(hasPlayedIntroInSession ? "done" : "typing");
+
+  const handleIntroComplete = useCallback(() => {
+    hasPlayedIntroInSession = true;
+    setIntroFinished(true);
+  }, []);
 
   useEffect(() => {
-    const revealDelay = 600;
+    if (!introFinished) return;
+
+    const revealDelay = 150;
     const animationDoneDelay = revealDelay + 900;
 
     const revealTimer = setTimeout(() => {
@@ -60,7 +72,7 @@ export default function Home() {
       clearTimeout(revealTimer);
       clearTimeout(doneTimer);
     };
-  }, []);
+  }, [introFinished]);
 
   const handlePlanSelect = (planName: string) => {
     router.push(`/?plan=${encodeURIComponent(planName)}`, { scroll: false });
@@ -73,18 +85,27 @@ export default function Home() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col">
-      <Header />
-      <main className="flex-1">
-        <HeroSection animationState={animationState} />
-        <ReelsSection animationState={animationState} />
-        <ServicesSection onPlanSelect={handlePlanSelect} />
-      </main>
-      <Suspense fallback={null}>
-        <InquiryFormWithSearchParams
-          onOpenChange={handleSearchFormOpenChange}
-        />
-      </Suspense>
-    </div>
+    <>
+      {shouldRenderIntro && (
+        <IntroVideo onComplete={handleIntroComplete} />
+      )}
+      <div
+        className={`flex min-h-screen flex-col transition-opacity duration-700 ${
+          introFinished ? "opacity-100" : "opacity-0"
+        }`}
+      >
+        <Header />
+        <main className="flex-1">
+          <HeroSection animationState={animationState} />
+          <ReelsSection animationState={animationState} />
+          <ServicesSection onPlanSelect={handlePlanSelect} />
+        </main>
+        <Suspense fallback={null}>
+          <InquiryFormWithSearchParams
+            onOpenChange={handleSearchFormOpenChange}
+          />
+        </Suspense>
+      </div>
+    </>
   );
 }
