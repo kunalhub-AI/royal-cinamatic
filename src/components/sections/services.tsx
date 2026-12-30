@@ -1,17 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { siteData } from "@/siteData";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import {
-  ArrowRight,
-  Clapperboard,
-  Sparkles,
-} from "lucide-react";
+import { ArrowRight, Clapperboard, Sparkles } from "lucide-react";
+import { Reveal } from "@/components/ui/reveal";
 
 type ServicesSectionProps = {
   onPlanSelect: (planName: string) => void;
@@ -106,124 +96,157 @@ export default function ServicesSection({
   onPlanSelect,
 }: ServicesSectionProps) {
   return (
-    <section id="services" className="bg-[#111827] py-16 md:py-24 text-white">
-      <div className="container">
-        <div className="mx-auto mb-12 max-w-3xl text-center">
-          <p className="mb-4 inline-flex rounded-full bg-white/5 px-4 py-2 text-sm uppercase tracking-[0.24em] text-slate-300">
-            Pricing & Services
+    <section
+      id="services"
+      className="relative border-b border-dashed border-white/10 bg-[#070707] py-20 text-white md:py-28"
+    >
+      <div className="cinema-grid-bg pointer-events-none absolute inset-0 opacity-40" />
+
+      <div className="container relative z-10">
+        {/* Section Header */}
+        <Reveal className="mx-auto mb-16 max-w-3xl text-center">
+          <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-neutral-400">
+            Pricing &amp; <span className="text-[#E11D2E]">Services</span>
           </p>
-          <h2 className="font-headline text-4xl font-bold leading-tight md:text-5xl">
+          <h2 className="font-display text-4xl uppercase leading-[1.02] tracking-[0.02em] text-white sm:text-6xl md:text-7xl">
             High-converting packages built for creators and brands.
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-base text-slate-400">
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-neutral-400 sm:text-base">
             Clear pricing, bold value, and focused deliverables for every stage
             of your content journey.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="mx-auto mb-12 grid max-w-2xl gap-6">
+        {/* Featured Viral Content — Shorts */}
+        <Reveal className="mx-auto mb-16 max-w-3xl">
           {featuredReels.map((item) => {
             const Icon = item.icon;
             return (
-              <Card
+              <div
                 key={item.title}
-                className="group relative overflow-hidden border border-gray-700 bg-white/5 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:scale-[1.015] hover:shadow-[0_0_20px_rgba(6,182,212,0.18)]"
+                className="group relative overflow-hidden border border-white/10 bg-[#0c0c0c] p-6 transition-all duration-500 hover:border-[#E11D2E]/60 hover:shadow-[0_0_45px_rgba(225,29,46,0.14)] sm:p-10"
               >
-                <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 via-slate-950/40 to-transparent opacity-80" />
-                <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-fuchsia-500 via-violet-500 to-cyan-400 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                <CardHeader className="relative z-10 flex items-start gap-4">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/5 text-cyan-400 shadow-inner shadow-cyan-500/10">
-                    <Icon className="h-6 w-6" />
-                  </span>
-                  <div>
-                    <div className="mb-2 inline-flex rounded-full bg-white/5 px-3 py-1 text-xs uppercase tracking-[0.24em] text-slate-300">
-                      Viral Content
+                <div className="absolute inset-x-0 top-0 h-[2px] bg-[#E11D2E]" />
+                <span className="pointer-events-none absolute right-6 top-4 font-display text-7xl text-white/[0.04] sm:text-8xl">
+                  01
+                </span>
+
+                <div className="relative z-10 flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
+                  <div className="flex items-start gap-4">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center border border-[#E11D2E]/40 bg-[#E11D2E]/10 text-[#E11D2E]">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#E11D2E]">
+                        Viral Content
+                      </p>
+                      <h3 className="font-display mt-2 text-3xl uppercase tracking-[0.03em] text-white sm:text-4xl">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2 text-sm text-neutral-400">
+                        {item.subtitle}
+                      </p>
                     </div>
-                    <CardTitle className="text-2xl font-semibold text-white">
-                      {item.title}
-                    </CardTitle>
-                    <CardDescription className="mt-2 text-sm text-slate-400">
-                      {item.subtitle}
-                    </CardDescription>
                   </div>
-                </CardHeader>
-                <CardContent className="relative z-10 mt-6 flex flex-col gap-6 pb-6 md:flex-row md:items-end md:justify-between">
+                </div>
+
+                <div className="relative z-10 mt-8 flex flex-col gap-6 border-t border-dashed border-white/10 pt-6 sm:flex-row sm:items-end sm:justify-between">
                   <div>
-                    <p className="text-xs uppercase tracking-[0.3em] text-slate-400">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-neutral-500">
                       Starting at
                     </p>
-                    <p className="mt-2 text-3xl font-extrabold text-white">
+                    <p className="font-display mt-1 text-4xl tracking-wide text-white sm:text-5xl">
                       {item.price}
                     </p>
                   </div>
                   <Button
-                    className="group inline-flex items-center justify-center gap-2 rounded-full bg-cyan-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition-all duration-300 hover:bg-cyan-400 hover:shadow-[0_20px_40px_rgba(6,182,212,0.18)]"
+                    className="group inline-flex items-center justify-center gap-2 rounded-none bg-[#E11D2E] px-7 py-6 text-xs font-bold uppercase tracking-[0.22em] text-white transition-all duration-300 hover:bg-[#c81625]"
                     onClick={() => onPlanSelect(item.title)}
                   >
                     Book Reel
                     <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                   </Button>
-                </CardContent>
-              </Card>
+                </div>
+              </div>
             );
           })}
-        </div>
+        </Reveal>
 
-        <div className="mt-12 rounded-[2rem] border border-gray-700 bg-[#0f172a] p-6 md:p-8">
-          <div className="mb-8 text-center">
-            <p className="text-sm uppercase tracking-[0.28em] text-cyan-400">
-              Graphic Design & Banners
+        {/* Graphic Design & Banners */}
+        <div className="border-t border-dashed border-white/10 pt-16">
+          <Reveal className="mb-12 text-center">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-neutral-400">
+              Graphic Design &amp; <span className="text-[#E11D2E]">Banners</span>
             </p>
-            <h3 className="mt-3 text-3xl font-semibold text-white md:text-4xl">
+            <h3 className="font-display mt-3 text-4xl uppercase tracking-[0.02em] text-white sm:text-5xl">
               High-impact banner packages with clear service details.
             </h3>
-            <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-slate-400">
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-neutral-400">
               Four clean categories with transparent banner services and a
               static item overview.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="grid gap-6 lg:grid-cols-4">
-            {graphicDesignCategories.map((category) => {
-              const highlightClasses = category.highlight
-                ? "border-transparent bg-gradient-to-br from-cyan-500/20 via-slate-950/70 to-slate-950/90 p-[1px]"
-                : "border-gray-700 bg-white/5";
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {graphicDesignCategories.map((category, idx) => {
+              const num = String(idx + 1).padStart(2, "0");
               return (
-                <div
-                  key={category.title}
-                  className={`group overflow-hidden rounded-3xl border ${highlightClasses} transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(6,182,212,0.16)]`}
-                >
-                  <div className="h-full rounded-3xl bg-[#0f172a] p-6">
-                    <div className="flex items-start justify-between gap-4">
-                      <div>
-                        <p className="text-xs uppercase tracking-[0.35em] text-slate-400">
-                          {category.subtitle}
-                        </p>
-                        <h4 className="mt-4 text-2xl font-semibold text-white">
-                          {category.title}
-                        </h4>
+                <Reveal key={category.title} delay={idx * 90}>
+                  <div
+                    className={`group relative flex h-full flex-col border ${
+                      category.highlight
+                        ? "border-[#E11D2E]/50 bg-[#0d0a0b]"
+                        : "border-white/10 bg-[#0a0a0a]"
+                    } p-6 transition-all duration-500 hover:-translate-y-1 hover:border-[#E11D2E] hover:shadow-[0_0_30px_rgba(225,29,46,0.12)]`}
+                  >
+                    {category.highlight && (
+                      <div className="absolute inset-x-0 top-0 h-[2px] bg-[#E11D2E]" />
+                    )}
+
+                    <div className="flex items-start justify-between gap-2">
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#E11D2E]">
+                        {num}
+                      </span>
+                      <div className="flex gap-1">
+                        {[0, 1, 2].map((d) => (
+                          <span
+                            key={d}
+                            className={`h-1.5 w-1.5 ${
+                              d === 0 || category.highlight
+                                ? "bg-[#E11D2E]"
+                                : "bg-white/15"
+                            }`}
+                          />
+                        ))}
                       </div>
                     </div>
 
-                    <div className="mt-6 rounded-3xl border border-slate-800 bg-slate-950/40 p-4">
-                      <p className="text-xs uppercase tracking-[0.32em] text-slate-400">
+                    <div className="mt-4">
+                      <p className="text-[10px] uppercase tracking-[0.24em] text-neutral-500">
+                        {category.subtitle}
+                      </p>
+                      <h4 className="font-display mt-3 text-2xl uppercase tracking-[0.03em] text-white">
+                        {category.title}
+                      </h4>
+                    </div>
+
+                    <div className="mt-5 border-y border-dashed border-white/10 py-4">
+                      <p className="text-[10px] uppercase tracking-[0.28em] text-neutral-500">
                         Starting at
                       </p>
-                      <p className="mt-2 text-2xl font-extrabold text-white">
+                      <p className="font-display mt-1 text-3xl tracking-wide text-white">
                         {category.price}
                       </p>
                     </div>
 
-                    <div className="mt-6 space-y-3 text-sm text-slate-200">
+                    <div className="mt-5 flex-1 space-y-2 text-sm text-neutral-300">
                       {category.items.map((item) => (
                         <div
                           key={item.label}
-                          className="flex items-center justify-between rounded-2xl border border-slate-800 bg-white/5 px-4 py-3"
+                          className="flex items-center gap-3 border border-white/[0.06] bg-white/[0.02] px-3.5 py-2.5 text-xs tracking-wide transition-colors group-hover:border-white/10"
                         >
-                          <span className="flex items-center gap-3">
-                            <span>{item.emoji}</span>
-                            <span>{item.label}</span>
-                          </span>
+                          <span>{item.emoji}</span>
+                          <span>{item.label}</span>
                         </div>
                       ))}
                     </div>
@@ -231,10 +254,12 @@ export default function ServicesSection({
                     <div className="mt-6">
                       <Button
                         asChild
-                        className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-cyan-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition-all duration-300 hover:bg-cyan-400 hover:shadow-[0_20px_40px_rgba(6,182,212,0.18)]"
+                        className="group inline-flex w-full items-center justify-center gap-2 rounded-none bg-[#E11D2E] px-5 py-5 text-xs font-bold uppercase tracking-[0.2em] text-white transition-all duration-300 hover:bg-[#c81625]"
                       >
                         <a
-                          href={`${siteData.whatsappUrl}?text=${encodeURIComponent(`Hi ${siteData.brandName}, I'm interested in your ${category.title} graphic design services!`)}`}
+                          href={`${siteData.whatsappUrl}?text=${encodeURIComponent(
+                            `Hi ${siteData.brandName}, I'm interested in your ${category.title} graphic design services!`
+                          )}`}
                           target="_blank"
                           rel="noreferrer"
                         >
@@ -244,52 +269,61 @@ export default function ServicesSection({
                       </Button>
                     </div>
                   </div>
-                </div>
+                </Reveal>
               );
             })}
           </div>
         </div>
 
-        <div className="mt-16 rounded-3xl border border-gray-700 bg-[#1f2937] px-5 py-8 md:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm uppercase tracking-[0.28em] text-cyan-400">
-              {videoContentPackage.category}
+        {/* Video Content Package — Professional Video Package */}
+        <div className="mt-20 border-t border-dashed border-white/10 pt-16">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-neutral-400">
+              Video Content <span className="text-[#E11D2E]">Package</span>
             </p>
-            <h3 className="mt-3 text-3xl font-semibold text-white">
+            <h3 className="font-display mt-3 text-4xl uppercase tracking-[0.02em] text-white sm:text-5xl">
               Long-term content support for brands
             </h3>
-            <p className="mt-3 text-sm leading-6 text-slate-400">
+            <p className="mt-4 text-sm leading-6 text-neutral-400">
               A complete monthly video production package built to keep your
               channel stocked with fresh, high-impact content.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="mx-auto mt-10 max-w-2xl">
-            <div className="group relative overflow-hidden rounded-3xl border border-cyan-500/30 bg-white/5 p-6 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/50 hover:shadow-[0_0_30px_rgba(6,182,212,0.22)] sm:p-8">
-              <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/10 via-slate-950/40 to-transparent opacity-80" />
-              <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-cyan-400 via-sky-400 to-cyan-500" />
+          <Reveal delay={120} className="mx-auto mt-10 max-w-3xl">
+            <div className="group relative overflow-hidden border border-[#E11D2E]/50 bg-[#0b0b0b] p-7 transition-all duration-500 hover:border-[#E11D2E] hover:shadow-[0_0_50px_rgba(225,29,46,0.18)] sm:p-10">
+              <div className="absolute inset-x-0 top-0 h-[3px] bg-[#E11D2E]" />
+              <div
+                className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full opacity-20 blur-[90px]"
+                style={{ backgroundColor: "#E11D2E" }}
+              />
+
               <div className="relative z-10 flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
                 <div>
-                  <span className="inline-flex rounded-full bg-cyan-500/10 px-3 py-1 text-xs uppercase tracking-[0.24em] text-cyan-300">
+                  <span className="inline-flex border border-[#E11D2E]/40 bg-[#E11D2E]/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.26em] text-[#E11D2E]">
                     {videoContentPackage.category}
                   </span>
-                  <h4 className="mt-4 text-2xl font-semibold uppercase tracking-wide text-white sm:text-3xl">
+                  <h4 className="font-display mt-4 text-3xl uppercase tracking-[0.03em] text-white sm:text-5xl">
                     {videoContentPackage.title}
                   </h4>
-                  <p className="mt-4 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-                    {videoContentPackage.price}
-                  </p>
-                  <p className="mt-3 inline-flex items-center rounded-full border border-cyan-400/20 bg-slate-950/50 px-4 py-1.5 text-sm font-medium text-cyan-200">
-                    {videoContentPackage.quantity}
-                  </p>
+                  <div className="mt-5 flex flex-wrap items-baseline gap-4">
+                    <p className="font-display text-5xl tracking-wide text-white sm:text-6xl">
+                      {videoContentPackage.price}
+                    </p>
+                    <span className="border border-white/15 bg-white/[0.04] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-neutral-200">
+                      {videoContentPackage.quantity}
+                    </span>
+                  </div>
                 </div>
-                <div className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/25">
+
+                <div className="inline-flex h-14 w-14 shrink-0 items-center justify-center bg-[#E11D2E] text-white shadow-[0_0_25px_rgba(225,29,46,0.35)]">
                   <Clapperboard className="h-7 w-7" />
                 </div>
               </div>
-              <div className="relative z-10 mt-8">
+
+              <div className="relative z-10 mt-8 border-t border-dashed border-white/10 pt-7">
                 <Button
-                  className="group w-full inline-flex items-center justify-center gap-2 rounded-full bg-cyan-500 px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition-all duration-300 hover:bg-cyan-400 hover:shadow-[0_20px_40px_rgba(6,182,212,0.22)]"
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-none bg-[#E11D2E] px-6 py-6 text-xs font-bold uppercase tracking-[0.24em] text-white shadow-[0_0_25px_rgba(225,29,46,0.25)] transition-all duration-300 hover:bg-[#c81625] hover:shadow-[0_0_35px_rgba(225,29,46,0.4)]"
                   onClick={() => onPlanSelect(videoContentPackage.title)}
                 >
                   Choose Package
@@ -297,7 +331,7 @@ export default function ServicesSection({
                 </Button>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

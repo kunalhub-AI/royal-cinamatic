@@ -14,9 +14,9 @@ export function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
-      className="fixed bottom-6 right-6 z-50 inline-flex h-16 w-16 items-center justify-center rounded-full border border-cyan-800/20 bg-white shadow-2xl transition-transform duration-200 hover:scale-110 animate-breath focus:outline-none focus:ring-2 focus:ring-cyan-300/60"
+      className="fixed bottom-6 right-6 z-50 inline-flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-[#0d0d0d] shadow-[0_0_25px_rgba(225,29,46,0.3)] transition-all duration-300 hover:scale-110 hover:border-[#E11D2E] hover:shadow-[0_0_35px_rgba(225,29,46,0.5)] animate-breath focus:outline-none focus:ring-2 focus:ring-[#E11D2E]"
     >
-      <img src={whatsappLogo} alt="WhatsApp" className="h-8 w-8" />
+      <img src={whatsappLogo} alt="WhatsApp" className="h-7 w-7" />
     </a>
   );
 }

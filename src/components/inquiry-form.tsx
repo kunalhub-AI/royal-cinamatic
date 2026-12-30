@@ -187,16 +187,16 @@ export default function InquiryForm({
 
   return (
     <Dialog open={isOpen} onOpenChange={handleClose}>
-      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto rounded-none border border-white/15 bg-[#0a0a0a] text-white">
         {isSuccess ? (
           <SubmissionSuccess onDone={() => handleClose(false)} />
         ) : (
           <>
             <DialogHeader>
-              <DialogTitle className="font-headline text-3xl">
+              <DialogTitle className="font-display text-3xl uppercase tracking-[0.03em] text-white">
                 Project Inquiry: {planName}
               </DialogTitle>
-              <DialogDescription>
+              <DialogDescription className="text-neutral-400">
                 Tell us about your project. We'll get back to you within 24
                 hours.
               </DialogDescription>
@@ -358,7 +358,7 @@ export default function InquiryForm({
                 />
                 <Button
                   type="submit"
-                  className="w-full"
+                  className="w-full rounded-none bg-[#E11D2E] py-6 text-xs font-bold uppercase tracking-[0.22em] text-white hover:bg-[#c81625]"
                   disabled={isSubmitting || isRateLimited}
                 >
                   {isSubmitting && (

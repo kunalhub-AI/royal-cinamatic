@@ -45,8 +45,8 @@ export default function Home() {
   >("typing");
 
   useEffect(() => {
-    const revealDelay = 2500; // Start fading after typing + a small pause
-    const animationDoneDelay = revealDelay + 1000; // Fade duration is 1000ms
+    const revealDelay = 600;
+    const animationDoneDelay = revealDelay + 900;
 
     const revealTimer = setTimeout(() => {
       setAnimationState("revealing");

@@ -14,7 +14,9 @@ export default {
     extend: {
       fontFamily: {
         body: ["Inter", "sans-serif"],
-        headline: ["Space Grotesk", "sans-serif"],
+        headline: ["Anton", "Space Grotesk", "sans-serif"],
+        display: ["Anton", "Space Grotesk", "sans-serif"],
+        grotesk: ["Space Grotesk", "sans-serif"],
         code: ["monospace"],
       },
       colors: {
