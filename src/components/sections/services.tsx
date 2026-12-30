@@ -35,9 +35,9 @@ type GraphicDesignCategory = {
 
 const featuredReels = [
   {
-    title: "Long Shorts",
-    subtitle: "30-60 sec · Advanced captions, effects",
-    price: "₹1,000 – ₹1,500",
+    title: "Shorts",
+    subtitle: "30–60 sec · Advanced captions, effects",
+    price: "₹1,200 – ₹1,500",
     icon: Sparkles,
   },
 ];
