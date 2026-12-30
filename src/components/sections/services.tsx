@@ -10,7 +10,6 @@ import {
 import {
   ArrowRight,
   CheckCircle2,
-  Film,
   Sparkles,
   TrendingUp,
   CalendarDays,
@@ -35,12 +34,6 @@ type GraphicDesignCategory = {
 };
 
 const featuredReels = [
-  {
-    title: "Reels / Shorts",
-    subtitle: "15-30 sec · Trend edits, captions, music sync",
-    price: "₹800",
-    icon: Film,
-  },
   {
     title: "Long Shorts",
     subtitle: "30-60 sec · Advanced captions, effects",
@@ -168,7 +161,7 @@ export default function ServicesSection({
           </p>
         </div>
 
-        <div className="mb-12 grid gap-6 md:grid-cols-2">
+        <div className="mx-auto mb-12 grid max-w-2xl gap-6">
           {featuredReels.map((item) => {
             const Icon = item.icon;
             return (
