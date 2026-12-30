@@ -5,7 +5,7 @@ export const siteConfig = {
   aboutImage2: "",
   social: {
     instagram:
-      "https://www.instagram.com/royal__cinematic_?igsh=Mm51Y3Q0Mnd4cHQ3",
+      "https://www.instagram.com/royal_visuals_and_ads?bqrl=Mm51Y3Q0Mnd4cHQ3",
     youtube: "https://youtube.com/@royal_cinematic1?si=WnY8WIjbGl2xVV6P",
   },
   getAboutImage: (url: string) =>

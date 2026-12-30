@@ -6,7 +6,7 @@ export const siteData = {
   whatsappUrl: "https://wa.me/919175212419",
   socials: {
     instagram:
-      "https://www.instagram.com/royal__cinematic_?igsh=Mm51Y3Q0Mnd4cHQ3",
+      "https://www.instagram.com/royal_visuals_and_ads?bqrl=Mm51Y3Q0Mnd4cHQ3",
     youtube: "https://youtube.com/@royal_cinematic1?si=WnY8WIjbGl2xVV6P",
   },
   //   aboutImages: [
@@ -19,7 +19,7 @@ export const siteData = {
       role: "cinematographer ",
       phone: "9175212419",
       insta:
-        "https://www.instagram.com/karan_bhange12?igsh=MWxoMzE1OTZocXMwaw==",
+        "https://www.instagram.com/karan_bhange12?dmpr=MWxoMzE1OTZocXMwaw==",
       image:
         "https://res.cloudinary.com/duoz2slbs/image/upload/v1775050138/Royal-Cinematic-Karan-Bhange_i1mwgp.jpg",
     },
@@ -27,7 +27,7 @@ export const siteData = {
       name: "Omi",
       role: "Editor",
       phone: "9175212419",
-      insta: "https://www.instagram.com/_omii_2529?igsh=ZGM2NHA0dnJ6eGJu",
+      insta: "https://www.instagram.com/_omii_2501?knvt=ZGM2NHA0dnJ6eGJu",
       image:
         "https://res.cloudinary.com/duoz2slbs/image/upload/v1775050131/Royal-Cinematic-omi_w2csxw.jpg",
     },
