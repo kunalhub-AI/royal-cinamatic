@@ -29,7 +29,7 @@ export default function Footer() {
                 {siteData.enquiryEmail}
               </a>
               <a
-                href={`https://wa.me/91${siteData.mainWhatsApp}`}
+                href={siteData.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block hover:text-cyan-300"

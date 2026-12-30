@@ -111,6 +111,9 @@ export default function InquiryForm({
 }: InquiryFormProps) {
   const [isSubmitting, startSubmitTransition] = useTransition();
   const [isSuccess, setIsSuccess] = useState(false);
+  const [lastWhatsappUrl, setLastWhatsappUrl] = useState<string | undefined>(
+    undefined
+  );
   const [submitTimestamps, setSubmitTimestamps] = useState<number[]>([]);
   const recentSubmissions = submitTimestamps.filter(
     (timestamp) => Date.now() - timestamp <= 60_000
@@ -157,8 +160,12 @@ export default function InquiryForm({
       `Description: ${values.description}`,
     ].filter(Boolean);
 
-    const whatsappUrl = `https://wa.me/91${siteData.mainWhatsApp}?text=${encodeURIComponent(lines.join("\n"))}`;
-    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    const whatsappUrl = `${siteData.whatsappUrl}?text=${encodeURIComponent(lines.join("\n"))}`;
+    setLastWhatsappUrl(whatsappUrl);
+    const popup = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    if (!popup) {
+      window.location.assign(whatsappUrl);
+    }
 
     startSubmitTransition(async () => {
       try {
@@ -178,6 +185,7 @@ export default function InquiryForm({
       setTimeout(() => {
         form.reset();
         setIsSuccess(false);
+        setLastWhatsappUrl(undefined);
       }, 300);
     }
   };
@@ -186,7 +194,10 @@ export default function InquiryForm({
     <Dialog open={isOpen} onOpenChange={handleClose}>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
         {isSuccess ? (
-          <SubmissionSuccess onDone={() => handleClose(false)} />
+          <SubmissionSuccess
+            onDone={() => handleClose(false)}
+            whatsappUrl={lastWhatsappUrl}
+          />
         ) : (
           <>
             <DialogHeader>

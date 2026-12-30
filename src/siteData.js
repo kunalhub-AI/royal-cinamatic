@@ -3,6 +3,7 @@ export const siteData = {
   enquiryEmail: "royalcinematic01@gmail.com",
   mainWhatsApp: "9175212419",
   mainWhatsAppDisplay: "+91 91752 12419",
+  whatsappUrl: "https://wa.me/919175212419",
   socials: {
     instagram:
       "https://www.instagram.com/royal__cinematic_?igsh=Mm51Y3Q0Mnd4cHQ3",

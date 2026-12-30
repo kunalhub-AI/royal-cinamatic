@@ -80,7 +80,7 @@ export default function AboutPage() {
                       Instagram
                     </a>
                     <a
-                      href={`https://wa.me/91${member.phone}?text=${whatsappMessage}`}
+                      href={`${siteData.whatsappUrl}?text=${whatsappMessage}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex w-full items-center justify-center gap-2 rounded-3xl border border-white/10 bg-cyan-500/10 px-4 py-3 text-sm font-medium text-cyan-200 transition hover:border-cyan-300/50 hover:bg-cyan-500/15 hover:text-cyan-100"
