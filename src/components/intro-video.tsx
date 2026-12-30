@@ -10,7 +10,7 @@ type IntroVideoProps = {
 };
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
-const INTRO_VIDEO_SRC = `${basePath}/intro.mp4`;
+const INTRO_VIDEO_SRC = `${basePath}/royal-intro-v2.mp4`;
 
 export default function IntroVideo({ onComplete }: IntroVideoProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -122,7 +122,7 @@ export default function IntroVideo({ onComplete }: IntroVideoProps) {
         preload="auto"
         onEnded={finishIntro}
         onError={finishIntro}
-        className="h-full w-full object-cover"
+        className="h-full w-full bg-[#050505] object-contain"
       />
 
       {/* Subtle dark vignette for legibility of corner controls */}
