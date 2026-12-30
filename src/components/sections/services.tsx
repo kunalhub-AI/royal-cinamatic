@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/card";
 import {
   ArrowRight,
-  CheckCircle2,
+  Clapperboard,
   Sparkles,
 } from "lucide-react";
 
@@ -94,23 +94,12 @@ const graphicDesignCategories: GraphicDesignCategory[] = [
   },
 ];
 
-const retainers = [
-  {
-    title: "Starter",
-    details: "8-10 videos",
-    price: "₹7k – ₹15k",
-  },
-  {
-    title: "Growth",
-    details: "15-20 videos",
-    price: "₹15k – ₹28k",
-  },
-  {
-    title: "Pro",
-    details: "Daily content",
-    price: "₹30k+",
-  },
-];
+const videoContentPackage = {
+  category: "Video Content Package",
+  title: "Professional Video Package",
+  price: "₹20,000",
+  quantity: "15 Videos",
+};
 
 export default function ServicesSection({
   onPlanSelect,
@@ -261,50 +250,52 @@ export default function ServicesSection({
         </div>
 
         <div className="mt-16 rounded-3xl border border-gray-700 bg-[#1f2937] px-5 py-8 md:px-8">
-          <div>
+          <div className="mx-auto max-w-2xl text-center">
             <p className="text-sm uppercase tracking-[0.28em] text-cyan-400">
-              Monthly Retainers
+              {videoContentPackage.category}
             </p>
             <h3 className="mt-3 text-3xl font-semibold text-white">
               Long-term content support for brands
             </h3>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-400">
-              Pick the subscription level that fits your production cadence and
-              keep your channel stocked with fresh content.
+            <p className="mt-3 text-sm leading-6 text-slate-400">
+              A complete monthly video production package built to keep your
+              channel stocked with fresh, high-impact content.
             </p>
           </div>
 
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {retainers.map((tier) => (
-              <div
-                key={tier.title}
-                className="group rounded-3xl border border-gray-700 bg-white/5 backdrop-blur-md p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(6,182,212,0.18)]"
-              >
-                <div className="flex items-center justify-between gap-4">
-                  <div>
-                    <p className="text-sm uppercase tracking-[0.24em] text-slate-400">
-                      {tier.title}
-                    </p>
-                    <h4 className="mt-3 text-2xl font-semibold text-white">
-                      {tier.price}
-                    </h4>
-                  </div>
-                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-500 text-slate-950">
-                    <CheckCircle2 className="h-5 w-5" />
-                  </div>
+          <div className="mx-auto mt-10 max-w-2xl">
+            <div className="group relative overflow-hidden rounded-3xl border border-cyan-500/30 bg-white/5 p-6 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/50 hover:shadow-[0_0_30px_rgba(6,182,212,0.22)] sm:p-8">
+              <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/10 via-slate-950/40 to-transparent opacity-80" />
+              <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-cyan-400 via-sky-400 to-cyan-500" />
+              <div className="relative z-10 flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
+                <div>
+                  <span className="inline-flex rounded-full bg-cyan-500/10 px-3 py-1 text-xs uppercase tracking-[0.24em] text-cyan-300">
+                    {videoContentPackage.category}
+                  </span>
+                  <h4 className="mt-4 text-2xl font-semibold uppercase tracking-wide text-white sm:text-3xl">
+                    {videoContentPackage.title}
+                  </h4>
+                  <p className="mt-4 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+                    {videoContentPackage.price}
+                  </p>
+                  <p className="mt-3 inline-flex items-center rounded-full border border-cyan-400/20 bg-slate-950/50 px-4 py-1.5 text-sm font-medium text-cyan-200">
+                    {videoContentPackage.quantity}
+                  </p>
                 </div>
-                <p className="mt-5 text-sm text-slate-300">{tier.details}</p>
-                <div className="mt-6">
-                  <Button
-                    className="group w-full inline-flex items-center justify-center gap-2 rounded-full bg-white/90 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/10 transition-all duration-300 hover:bg-white"
-                    onClick={() => onPlanSelect(tier.title)}
-                  >
-                    Choose {tier.title}
-                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                  </Button>
+                <div className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/25">
+                  <Clapperboard className="h-7 w-7" />
                 </div>
               </div>
-            ))}
+              <div className="relative z-10 mt-8">
+                <Button
+                  className="group w-full inline-flex items-center justify-center gap-2 rounded-full bg-cyan-500 px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition-all duration-300 hover:bg-cyan-400 hover:shadow-[0_20px_40px_rgba(6,182,212,0.22)]"
+                  onClick={() => onPlanSelect(videoContentPackage.title)}
+                >
+                  Choose Package
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </Button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
