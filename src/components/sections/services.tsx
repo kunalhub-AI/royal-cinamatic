@@ -3,7 +3,6 @@ import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -11,8 +10,6 @@ import {
   ArrowRight,
   CheckCircle2,
   Sparkles,
-  TrendingUp,
-  CalendarDays,
 } from "lucide-react";
 
 type ServicesSectionProps = {
@@ -38,33 +35,6 @@ const featuredReels = [
     title: "Shorts",
     subtitle: "30–60 sec · Advanced captions, effects",
     price: "₹1,200 – ₹1,500",
-    icon: Sparkles,
-  },
-];
-
-const corePlans = [
-  {
-    title: "Basic",
-    subtitle: "Simple / Lectures",
-    description: "Cut & trim, transitions, clean pacing.",
-    price: "₹1,000 / min",
-    features: ["Fast turnarounds", "Simple polish", "Clear storytelling"],
-    icon: CalendarDays,
-  },
-  {
-    title: "Standard",
-    subtitle: "YouTube / Vlogs",
-    description: "B-rolls, audio clean-up, mood pacing.",
-    price: "₹800 – ₹1,800 / min",
-    features: ["Smart cuts", "Sound optimization", "Subtitle-ready"],
-    icon: TrendingUp,
-  },
-  {
-    title: "Premium",
-    subtitle: "Brand / Ads",
-    description: "Motion graphics, grading, premium polish.",
-    price: "₹2,000 – ₹4,000 / min",
-    features: ["Custom branding", "Cinematic grade", "Advanced VFX"],
     icon: Sparkles,
   },
 ];
@@ -209,71 +179,7 @@ export default function ServicesSection({
           })}
         </div>
 
-        <div className="mb-12 text-center">
-          <p className="text-sm uppercase tracking-[0.28em] text-cyan-400">
-            Main Services
-          </p>
-          <h3 className="mt-3 text-3xl font-semibold text-white md:text-4xl">
-            Editing packages for every video format.
-          </h3>
-        </div>
-
-        <div className="grid gap-6 md:grid-cols-3">
-          {corePlans.map((plan) => {
-            const Icon = plan.icon;
-            return (
-              <Card
-                key={plan.title}
-                className="group overflow-hidden border border-gray-700 bg-white/5 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:shadow-[0_0_20px_rgba(6,182,212,0.18)]"
-              >
-                <div className="absolute inset-0 bg-slate-950/20" />
-                <CardHeader className="relative z-10 flex items-center justify-between gap-4">
-                  <div>
-                    <p className="text-sm uppercase tracking-[0.24em] text-cyan-400">
-                      {plan.subtitle}
-                    </p>
-                    <CardTitle className="mt-3 text-2xl font-semibold text-white">
-                      {plan.title}
-                    </CardTitle>
-                  </div>
-                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white/5 text-cyan-400">
-                    <Icon className="h-6 w-6" />
-                  </span>
-                </CardHeader>
-                <CardContent className="space-y-5">
-                  <p className="text-sm leading-6 text-slate-300">
-                    {plan.description}
-                  </p>
-                  <div className="rounded-3xl border border-gray-800 bg-slate-950/40 p-5 text-white">
-                    <p className="text-xs uppercase tracking-[0.3em] text-slate-400">
-                      Price
-                    </p>
-                    <p className="mt-2 text-2xl font-extrabold">{plan.price}</p>
-                  </div>
-                  <ul className="space-y-3 text-sm text-slate-300">
-                    {plan.features.map((feature) => (
-                      <li key={feature} className="flex items-center gap-3">
-                        <CheckCircle2 className="h-4 w-4 text-cyan-400" />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-                <CardFooter className="relative z-10 pt-0">
-                  <Button
-                    className="group w-full inline-flex items-center justify-center gap-2 rounded-full bg-cyan-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition-all duration-300 hover:bg-cyan-400 hover:shadow-[0_20px_40px_rgba(6,182,212,0.18)]"
-                    onClick={() => onPlanSelect(plan.title)}
-                  >
-                    Choose {plan.title}
-                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                  </Button>
-                </CardFooter>
-              </Card>
-            );
-          })}
-        </div>
-
-        <div className="mt-16 rounded-[2rem] border border-gray-700 bg-[#0f172a] p-6 md:p-8">
+        <div className="mt-12 rounded-[2rem] border border-gray-700 bg-[#0f172a] p-6 md:p-8">
           <div className="mb-8 text-center">
             <p className="text-sm uppercase tracking-[0.28em] text-cyan-400">
               Graphic Design & Banners
