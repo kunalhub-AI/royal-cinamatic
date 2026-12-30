@@ -116,6 +116,31 @@ export default function AboutPage() {
               </Reveal>
             ))}
           </section>
+
+          {/* Direct Studio Contact Section (About Page Only) */}
+          <Reveal delay={150}>
+            <section className="mt-20 border-t border-dashed border-white/10 pt-14">
+              <p className="mb-6 text-[11px] font-semibold uppercase tracking-[0.3em] text-neutral-400">
+                Direct <span className="text-[#E11D2E]">Contact</span>
+              </p>
+              <div className="space-y-4">
+                <a
+                  href={`mailto:${siteData.enquiryEmail}`}
+                  className="font-display block break-all text-2xl uppercase tracking-[0.02em] text-neutral-400 transition-colors duration-300 hover:text-white sm:text-4xl md:text-5xl lg:text-6xl"
+                >
+                  {siteData.enquiryEmail}
+                </a>
+                <a
+                  href={siteData.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-display block text-3xl uppercase tracking-[0.02em] text-[#E11D2E] transition-opacity duration-300 hover:opacity-85 sm:text-5xl md:text-6xl lg:text-7xl"
+                >
+                  {siteData.mainWhatsAppDisplay}
+                </a>
+              </div>
+            </section>
+          </Reveal>
         </div>
       </main>
     </>

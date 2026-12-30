@@ -9,7 +9,7 @@ export default function Footer() {
 
       <div className="container relative z-10 mx-auto px-4 py-16 md:py-24">
         {/* Top Editorial Row */}
-        <div className="grid gap-10 border-b border-dashed border-white/10 pb-14 lg:grid-cols-12 lg:items-end">
+        <div className="grid gap-10 pb-10 lg:grid-cols-12 lg:items-end">
           <div className="space-y-4 lg:col-span-8">
             <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-neutral-400">
               Contact <span className="text-[#E11D2E]">Studio</span>
@@ -28,24 +28,6 @@ export default function Footer() {
               Follow for more work
             </p>
           </div>
-        </div>
-
-        {/* Massive Editorial Contact Display (Reference Video Style) */}
-        <div className="space-y-4 py-12 md:py-16">
-          <a
-            href={`mailto:${siteData.enquiryEmail}`}
-            className="font-display block break-all text-2xl uppercase tracking-[0.02em] text-neutral-400 transition-colors duration-300 hover:text-white sm:text-4xl md:text-5xl lg:text-6xl"
-          >
-            {siteData.enquiryEmail}
-          </a>
-          <a
-            href={siteData.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-display block text-3xl uppercase tracking-[0.02em] text-[#E11D2E] transition-opacity duration-300 hover:opacity-85 sm:text-5xl md:text-6xl lg:text-7xl"
-          >
-            {siteData.mainWhatsAppDisplay}
-          </a>
         </div>
 
         {/* Social & Navigation Bar */}
