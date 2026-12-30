@@ -93,6 +93,9 @@ export default function AboutPage() {
                       <h2 className="font-display text-3xl uppercase tracking-[0.03em] text-white sm:text-4xl">
                         {member.name}
                       </h2>
+                      <p className="mt-2 text-sm font-medium tracking-[0.16em] text-neutral-300">
+                        {member.phone}
+                      </p>
                     </div>
 
                     <div className="mt-6 flex flex-col gap-3 border-t border-dashed border-white/10 pt-6 sm:flex-row">
@@ -107,7 +110,7 @@ export default function AboutPage() {
                         Instagram
                       </a>
                       <a
-                        href={`${siteData.whatsappUrl}?text=${whatsappMessage}`}
+                        href={`https://wa.me/91${member.phone}?text=${whatsappMessage}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => playSound("contactNotify")}
