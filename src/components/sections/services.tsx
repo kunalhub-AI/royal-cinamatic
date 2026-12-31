@@ -291,7 +291,7 @@ export default function ServicesSection({
                             `Hi ${siteData.brandName}, I'm interested in your ${category.title} graphic design services!`
                           )}`}
                           target="_blank"
-                          rel="noreferrer"
+                          rel="noopener noreferrer"
                           onClick={() => playSound("orderSweep")}
                         >
                           Order Now

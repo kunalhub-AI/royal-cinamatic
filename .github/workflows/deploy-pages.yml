@@ -37,7 +37,9 @@ jobs:
         env:
           GITHUB_PAGES: "true"
           NEXT_PUBLIC_BASE_PATH: "/${{ github.event.repository.name }}"
-        run: npx next build
+        run: |
+          rm -rf src/app/api src/middleware.ts
+          npx next build
 
       - name: Add .nojekyll file
         run: touch out/.nojekyll

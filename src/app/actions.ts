@@ -17,25 +17,37 @@ async function getClientIp() {
   return currentHeaders.get("x-real-ip") || "unknown";
 }
 
+function escapeHtml(input: string): string {
+  return input
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 const inquirySchema = z.object({
-  planName: z.string(),
-  name: z.string().min(2, "Name is required."),
+  planName: z.string().min(1).max(120),
+  name: z.string().min(2, "Name is required.").max(120),
   email: z
     .string()
     .email("Invalid email address.")
+    .max(160)
     .optional()
     .or(z.literal("")),
-  phone: z.string().optional(),
+  phone: z.string().max(32).optional(),
   eventDate: z
     .string()
     .min(1, "Event date is required.")
+    .max(32)
     .refine((value) => !Number.isNaN(Date.parse(value)), {
       message: "Please select a valid event date.",
     }),
-  addOns: z.array(z.string()).default([]),
+  addOns: z.array(z.string().max(120)).max(20).default([]),
   description: z
     .string()
-    .min(10, "Please provide a brief description (min. 10 characters)."),
+    .min(10, "Please provide a brief description (min. 10 characters).")
+    .max(3000),
 });
 
 export async function submitInquiry(data: z.infer<typeof inquirySchema>) {
@@ -99,6 +111,17 @@ export async function submitInquiry(data: z.infer<typeof inquirySchema>) {
       pass: pass,
     },
   });
+
+  const safePlanName = escapeHtml(planName);
+  const safeName = escapeHtml(name);
+  const safeEmail = email ? escapeHtml(email) : "";
+  const safePhone = phone ? escapeHtml(phone) : "";
+  const safeEventDate = escapeHtml(formattedEventDate);
+  const safeAddOns =
+    addOns.length > 0
+      ? addOns.map((item) => escapeHtml(item).replace(/\n/g, "<br>")).join("<br>")
+      : "None";
+  const safeDescription = escapeHtml(description).replace(/\n/g, "<br>");
 
   const emailHtml = `
     <!DOCTYPE html>
@@ -176,40 +199,34 @@ export async function submitInquiry(data: z.infer<typeof inquirySchema>) {
                 <h1>New Project Inquiry</h1>
             </div>
             <div class="content">
-                <h2>${planName}</h2>
+                <h2>${safePlanName}</h2>
                 <table class="info-table">
                     <tr>
                         <td class="label">Name:</td>
-                        <td>${name}</td>
+                        <td>${safeName}</td>
                     </tr>
                     ${
-                      email
-                        ? `<tr><td class="label">Email:</td><td><a href="mailto:${email}" style="color: #66BBDB;">${email}</a></td></tr>`
+                      safeEmail
+                        ? `<tr><td class="label">Email:</td><td><a href="mailto:${safeEmail}" style="color: #66BBDB;">${safeEmail}</a></td></tr>`
                         : ""
                     }
                     ${
-                      phone
-                        ? `<tr><td class="label">Phone:</td><td>${phone}</td></tr>`
+                      safePhone
+                        ? `<tr><td class="label">Phone:</td><td>${safePhone}</td></tr>`
                         : ""
                     }
                     <tr>
                         <td class="label">Event Date:</td>
-                        <td>${formattedEventDate}</td>
+                        <td>${safeEventDate}</td>
                     </tr>
                     <tr>
                         <td class="label">Add-On Services:</td>
-                        <td>${
-                          addOns.length > 0
-                            ? addOns
-                                .map((item) => item.replace(/\n/g, "<br>"))
-                                .join("<br>")
-                            : "None"
-                        }</td>
+                        <td>${safeAddOns}</td>
                     </tr>
                 </table>
                 <h3>Project Description</h3>
                 <div class="description-box">
-                    <p>${description.replace(/\n/g, "<br>")}</p>
+                    <p>${safeDescription}</p>
                 </div>
             </div>
         </div>

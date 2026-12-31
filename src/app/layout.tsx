@@ -5,14 +5,22 @@ import Footer from "@/components/layout/footer";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import { SoundProvider } from "@/components/sound-provider";
 
-const logoPath = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/royal-logo.jpg`;
+const iconPath = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/icon.png`;
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://royal-visual-ads.vercel.app"),
   title: "ROYAL VISUALS & ADS",
-  description: "A portfolio for the modern cinematographer.",
+  description:
+    "ROYAL VISUALS & ADS — Cinematic video production, viral shorts, graphic design, and brand storytelling.",
+  openGraph: {
+    title: "ROYAL VISUALS & ADS",
+    description:
+      "Cinematic video production, viral shorts, graphic design, and brand storytelling.",
+    type: "website",
+  },
   icons: {
-    icon: logoPath,
-    apple: logoPath,
+    icon: iconPath,
+    apple: iconPath,
   },
 };
 
