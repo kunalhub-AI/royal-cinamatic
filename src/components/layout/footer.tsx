@@ -5,6 +5,8 @@ import { Instagram, Youtube } from "lucide-react";
 import { siteData } from "@/siteData";
 import { useSound } from "@/components/sound-provider";
 
+const LOGO_SRC = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/royal-logo.jpg`;
+
 export default function Footer() {
   const { playSound } = useSound();
 
@@ -19,9 +21,16 @@ export default function Footer() {
             <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-neutral-400">
               Contact <span className="text-[#E11D2E]">Studio</span>
             </p>
-            <h2 className="font-display text-4xl uppercase tracking-[0.02em] text-white sm:text-6xl">
-              {siteData.brandName}
-            </h2>
+            <div className="flex items-center gap-4">
+              <img
+                src={LOGO_SRC}
+                alt={siteData.brandName}
+                className="h-14 w-auto rounded-sm object-contain sm:h-16"
+              />
+              <h2 className="font-display text-4xl uppercase tracking-[0.02em] text-white sm:text-6xl">
+                {siteData.brandName}
+              </h2>
+            </div>
             <p className="max-w-xl text-sm leading-7 text-neutral-400">
               Premium short-form and brand editing for creators, startups, and
               agencies that want cinematic content fast.

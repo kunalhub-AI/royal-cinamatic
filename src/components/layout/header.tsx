@@ -2,9 +2,11 @@
 
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
-import { Film, Volume2, VolumeX, SlidersHorizontal } from "lucide-react";
+import { Volume2, VolumeX, SlidersHorizontal } from "lucide-react";
 import { siteData } from "@/siteData";
 import { useSound } from "@/components/sound-provider";
+
+const LOGO_SRC = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/royal-logo.jpg`;
 
 export default function Header() {
   const { enabled, volume, toggleSound, setVolume, playSound } = useSound();
@@ -28,12 +30,14 @@ export default function Header() {
         <Link
           href="/"
           onClick={() => playSound("navConfirm")}
-          className="group flex items-center gap-2.5 transition-opacity hover:opacity-90"
+          className="group flex items-center gap-3 transition-opacity hover:opacity-90"
         >
-          <span className="flex h-8 w-8 items-center justify-center border border-[#E11D2E]/50 bg-[#E11D2E]/10 text-[#E11D2E] transition-colors group-hover:bg-[#E11D2E] group-hover:text-white">
-            <Film className="h-4 w-4" />
-          </span>
-          <span className="font-display text-base uppercase tracking-[0.08em] text-white sm:text-xl">
+          <img
+            src={LOGO_SRC}
+            alt={siteData.brandName}
+            className="h-10 w-auto rounded-sm object-contain sm:h-11"
+          />
+          <span className="font-display hidden text-base uppercase tracking-[0.08em] text-white sm:inline sm:text-xl">
             {siteData.brandName}
           </span>
         </Link>

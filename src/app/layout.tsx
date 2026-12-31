@@ -5,9 +5,15 @@ import Footer from "@/components/layout/footer";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import { SoundProvider } from "@/components/sound-provider";
 
+const logoPath = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/royal-logo.jpg`;
+
 export const metadata: Metadata = {
   title: "ROYAL VISUALS & ADS",
   description: "A portfolio for the modern cinematographer.",
+  icons: {
+    icon: logoPath,
+    apple: logoPath,
+  },
 };
 
 export default function RootLayout({
