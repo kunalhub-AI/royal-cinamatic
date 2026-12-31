@@ -66,7 +66,7 @@ export function middleware(req: NextRequest) {
     pathname === "/favicon.ico" ||
     pathname === "/icon.png" ||
     pathname === "/royal-logo.jpg" ||
-    pathname === "/royal-intro-v2.mp4"
+    pathname === "/royal-intro-v3.mp4"
   ) {
     return NextResponse.next();
   }

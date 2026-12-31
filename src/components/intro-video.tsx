@@ -10,7 +10,7 @@ type IntroVideoProps = {
 };
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
-const INTRO_VIDEO_SRC = `${basePath}/royal-intro-v2.mp4`;
+const INTRO_VIDEO_SRC = `${basePath}/royal-intro-v3.mp4`;
 
 export default function IntroVideo({ onComplete }: IntroVideoProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);

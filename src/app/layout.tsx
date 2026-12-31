@@ -35,7 +35,7 @@ export default function RootLayout({
         <link
           rel="preload"
           as="video"
-          href={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/royal-intro-v2.mp4`}
+          href={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/royal-intro-v3.mp4`}
           type="video/mp4"
         />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
