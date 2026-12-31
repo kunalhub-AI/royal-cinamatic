@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useCallback } from "react";
-import { Play, Volume2, VolumeX, FastForward } from "lucide-react";
+import { Play } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { siteData } from "@/siteData";
 
@@ -16,7 +16,6 @@ export default function IntroVideo({ onComplete }: IntroVideoProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [phase, setPhase] = useState<"playing" | "fading" | "done">("playing");
   const [needsManualPlay, setNeedsManualPlay] = useState(false);
-  const [isMuted, setIsMuted] = useState(true);
 
   const finishIntro = useCallback(() => {
     setPhase((prev) => {
@@ -66,18 +65,6 @@ export default function IntroVideo({ onComplete }: IntroVideoProps) {
     }
   }, [finishIntro]);
 
-  // Allow Escape key to skip intro for accessibility
-  useEffect(() => {
-    if (phase !== "playing") return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        finishIntro();
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [phase, finishIntro]);
-
   const handleManualPlay = () => {
     const video = videoRef.current;
     if (!video) return;
@@ -89,14 +76,6 @@ export default function IntroVideo({ onComplete }: IntroVideoProps) {
       .catch(() => {
         finishIntro();
       });
-  };
-
-  const toggleMute = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    const nextMuted = !isMuted;
-    video.muted = nextMuted;
-    setIsMuted(nextMuted);
   };
 
   if (phase === "done") {
@@ -117,7 +96,7 @@ export default function IntroVideo({ onComplete }: IntroVideoProps) {
         ref={videoRef}
         src={INTRO_VIDEO_SRC}
         autoPlay
-        muted={isMuted}
+        muted
         playsInline
         preload="auto"
         onEnded={finishIntro}
@@ -150,37 +129,6 @@ export default function IntroVideo({ onComplete }: IntroVideoProps) {
         <span className="font-display text-sm uppercase tracking-[0.14em] text-white/75 sm:text-base">
           {siteData.brandName}
         </span>
-      </div>
-
-      {/* Bottom-Right Controls: Audio Toggle + Skip Intro */}
-      <div className="absolute bottom-6 right-5 z-20 flex items-center gap-3 sm:bottom-8 sm:right-8">
-        {!needsManualPlay && (
-          <button
-            type="button"
-            onClick={toggleMute}
-            aria-label={isMuted ? "Unmute intro video" : "Mute intro video"}
-            className="inline-flex items-center gap-2 border border-white/20 bg-black/65 px-3.5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-white backdrop-blur-md transition-colors hover:border-[#E11D2E] hover:bg-[#E11D2E]"
-          >
-            {isMuted ? (
-              <VolumeX className="h-3.5 w-3.5" />
-            ) : (
-              <Volume2 className="h-3.5 w-3.5" />
-            )}
-            <span className="hidden sm:inline">
-              {isMuted ? "Sound Off" : "Sound On"}
-            </span>
-          </button>
-        )}
-
-        <button
-          type="button"
-          onClick={finishIntro}
-          aria-label="Skip intro video"
-          className="inline-flex items-center gap-2 border border-white/25 bg-black/70 px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.22em] text-white backdrop-blur-md transition-all duration-300 hover:border-[#E11D2E] hover:bg-[#E11D2E]"
-        >
-          Skip Intro
-          <FastForward className="h-3.5 w-3.5" />
-        </button>
       </div>
     </div>
   );
