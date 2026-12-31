@@ -9,9 +9,13 @@ import { useSound } from "@/components/sound-provider";
 
 type ReelsSectionProps = {
   animationState: "typing" | "revealing" | "done";
+  deferMedia?: boolean;
 };
 
-export default function ReelsSection({ animationState }: ReelsSectionProps) {
+export default function ReelsSection({
+  animationState,
+  deferMedia = false,
+}: ReelsSectionProps) {
   const [activeVideoId, setActiveVideoId] = useState<number | null>(null);
   const { playSound, setVideoAudioActive } = useSound();
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -100,14 +104,17 @@ export default function ReelsSection({ animationState }: ReelsSectionProps) {
 
                   {/* Video Container */}
                   <div className="relative aspect-[9/16] overflow-hidden bg-black">
-                    <video
-                      src={item.video}
-                      autoPlay
-                      loop
-                      muted={!isUnmuted}
-                      playsInline
-                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                    />
+                    {!deferMedia && (
+                      <video
+                        src={item.video}
+                        autoPlay
+                        loop
+                        muted={!isUnmuted}
+                        playsInline
+                        preload="metadata"
+                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      />
+                    )}
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505]/85 via-transparent to-transparent" />
 
                     <button

@@ -30,7 +30,7 @@ export default function IntroVideo({ onComplete }: IntroVideoProps) {
     if (phase !== "fading") return;
     const timer = setTimeout(() => {
       setPhase("done");
-    }, 750);
+    }, 650);
     return () => clearTimeout(timer);
   }, [phase]);
 
@@ -44,7 +44,7 @@ export default function IntroVideo({ onComplete }: IntroVideoProps) {
     };
   }, [phase]);
 
-  // Respect prefers-reduced-motion and attempt autoplay WITH sound first
+  // Start playback smoothly once buffered (prevents stutter & double-play race)
   useEffect(() => {
     if (
       typeof window !== "undefined" &&
@@ -57,6 +57,7 @@ export default function IntroVideo({ onComplete }: IntroVideoProps) {
     const video = videoRef.current;
     if (!video) return;
 
+    let started = false;
     let unlockListenerAttached = false;
 
     const unlockAudio = () => {
@@ -69,35 +70,47 @@ export default function IntroVideo({ onComplete }: IntroVideoProps) {
       window.removeEventListener("keydown", unlockAudio);
     };
 
-    // 1. Try unmuted autoplay with full original intro sound
-    video.muted = false;
-    video.volume = 1;
-    const unmutedAttempt = video.play();
+    const startPlayback = () => {
+      if (started) return;
+      started = true;
 
-    if (unmutedAttempt !== undefined) {
-      unmutedAttempt.catch(() => {
-        // 2. If browser blocks unmuted autoplay, start muted and unmute on first tap/click
-        video.muted = true;
-        const mutedAttempt = video.play();
-        if (mutedAttempt !== undefined) {
-          mutedAttempt
-            .then(() => {
-              unlockListenerAttached = true;
-              window.addEventListener("pointerdown", unlockAudio, {
-                passive: true,
+      // 1. Attempt unmuted playback with full original intro sound
+      video.muted = false;
+      video.volume = 1;
+      const unmutedAttempt = video.play();
+
+      if (unmutedAttempt !== undefined) {
+        unmutedAttempt.catch(() => {
+          // 2. Fallback to muted autoplay + instant unmute on first tap/click
+          video.muted = true;
+          const mutedAttempt = video.play();
+          if (mutedAttempt !== undefined) {
+            mutedAttempt
+              .then(() => {
+                unlockListenerAttached = true;
+                window.addEventListener("pointerdown", unlockAudio, {
+                  passive: true,
+                });
+                window.addEventListener("keydown", unlockAudio, {
+                  passive: true,
+                });
+              })
+              .catch(() => {
+                setNeedsManualPlay(true);
               });
-              window.addEventListener("keydown", unlockAudio, {
-                passive: true,
-              });
-            })
-            .catch(() => {
-              setNeedsManualPlay(true);
-            });
-        }
-      });
+          }
+        });
+      }
+    };
+
+    if (video.readyState >= 3) {
+      startPlayback();
+    } else {
+      video.addEventListener("canplay", startPlayback, { once: true });
     }
 
     return () => {
+      video.removeEventListener("canplay", startPlayback);
       if (unlockListenerAttached) {
         window.removeEventListener("pointerdown", unlockAudio);
         window.removeEventListener("keydown", unlockAudio);
@@ -130,27 +143,25 @@ export default function IntroVideo({ onComplete }: IntroVideoProps) {
       aria-modal="true"
       aria-label={`${siteData.brandName} intro video`}
       className={cn(
-        "fixed inset-0 z-[100] flex h-[100dvh] w-screen items-center justify-center overflow-hidden bg-[#050505] transition-opacity duration-700 ease-out",
+        "fixed inset-0 z-[100] flex h-[100dvh] w-screen items-center justify-center overflow-hidden bg-[#050505] transition-opacity duration-600 ease-out",
         phase === "fading" ? "pointer-events-none opacity-0" : "opacity-100"
       )}
     >
       <video
         ref={videoRef}
         src={INTRO_VIDEO_SRC}
-        autoPlay
         playsInline
         preload="auto"
+        disablePictureInPicture
+        disableRemotePlayback
         onEnded={finishIntro}
         onError={finishIntro}
-        className="h-full w-full bg-[#050505] object-contain"
+        className="h-full w-full transform-gpu bg-[#050505] object-contain will-change-transform"
       />
-
-      {/* Subtle dark vignette for legibility of corner controls */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/30" />
 
       {/* Autoplay-blocked fallback Play Intro button */}
       {needsManualPlay && (
-        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-6 bg-[#050505]/75 px-4 text-center backdrop-blur-sm">
+        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-6 bg-[#050505]/80 px-4 text-center">
           <p className="font-display text-3xl uppercase tracking-[0.06em] text-white sm:text-5xl">
             {siteData.brandName}
           </p>

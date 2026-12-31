@@ -105,7 +105,10 @@ export default function Home() {
         <Header />
         <main className="flex-1">
           <HeroSection animationState={animationState} />
-          <ReelsSection animationState={animationState} />
+          <ReelsSection
+            animationState={animationState}
+            deferMedia={!introFinished}
+          />
           <ServicesSection onPlanSelect={handlePlanSelect} />
         </main>
         <Suspense fallback={null}>
