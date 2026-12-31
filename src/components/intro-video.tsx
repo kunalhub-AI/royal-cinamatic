@@ -44,7 +44,7 @@ export default function IntroVideo({ onComplete }: IntroVideoProps) {
     };
   }, [phase]);
 
-  // Respect prefers-reduced-motion and attempt autoplay
+  // Respect prefers-reduced-motion and attempt autoplay WITH sound first
   useEffect(() => {
     if (
       typeof window !== "undefined" &&
@@ -57,17 +57,59 @@ export default function IntroVideo({ onComplete }: IntroVideoProps) {
     const video = videoRef.current;
     if (!video) return;
 
-    const playPromise = video.play();
-    if (playPromise !== undefined) {
-      playPromise.catch(() => {
-        setNeedsManualPlay(true);
+    let unlockListenerAttached = false;
+
+    const unlockAudio = () => {
+      if (videoRef.current) {
+        videoRef.current.muted = false;
+        videoRef.current.volume = 1;
+        void videoRef.current.play().catch(() => {});
+      }
+      window.removeEventListener("pointerdown", unlockAudio);
+      window.removeEventListener("keydown", unlockAudio);
+    };
+
+    // 1. Try unmuted autoplay with full original intro sound
+    video.muted = false;
+    video.volume = 1;
+    const unmutedAttempt = video.play();
+
+    if (unmutedAttempt !== undefined) {
+      unmutedAttempt.catch(() => {
+        // 2. If browser blocks unmuted autoplay, start muted and unmute on first tap/click
+        video.muted = true;
+        const mutedAttempt = video.play();
+        if (mutedAttempt !== undefined) {
+          mutedAttempt
+            .then(() => {
+              unlockListenerAttached = true;
+              window.addEventListener("pointerdown", unlockAudio, {
+                passive: true,
+              });
+              window.addEventListener("keydown", unlockAudio, {
+                passive: true,
+              });
+            })
+            .catch(() => {
+              setNeedsManualPlay(true);
+            });
+        }
       });
     }
+
+    return () => {
+      if (unlockListenerAttached) {
+        window.removeEventListener("pointerdown", unlockAudio);
+        window.removeEventListener("keydown", unlockAudio);
+      }
+    };
   }, [finishIntro]);
 
   const handleManualPlay = () => {
     const video = videoRef.current;
     if (!video) return;
+    video.muted = false;
+    video.volume = 1;
     video
       .play()
       .then(() => {
@@ -96,7 +138,6 @@ export default function IntroVideo({ onComplete }: IntroVideoProps) {
         ref={videoRef}
         src={INTRO_VIDEO_SRC}
         autoPlay
-        muted
         playsInline
         preload="auto"
         onEnded={finishIntro}
