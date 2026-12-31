@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useCallback } from "react";
-import { Play } from "lucide-react";
+import { Play, Volume2, VolumeX } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { siteData } from "@/siteData";
 
@@ -16,6 +16,7 @@ export default function IntroVideo({ onComplete }: IntroVideoProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [phase, setPhase] = useState<"playing" | "fading" | "done">("playing");
   const [needsManualPlay, setNeedsManualPlay] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
 
   const finishIntro = useCallback(() => {
     setPhase((prev) => {
@@ -44,7 +45,7 @@ export default function IntroVideo({ onComplete }: IntroVideoProps) {
     };
   }, [phase]);
 
-  // Start playback smoothly once buffered (prevents stutter & double-play race)
+  // Start playback smoothly once buffered, attempting unmuted sound first
   useEffect(() => {
     if (
       typeof window !== "undefined" &&
@@ -58,48 +59,32 @@ export default function IntroVideo({ onComplete }: IntroVideoProps) {
     if (!video) return;
 
     let started = false;
-    let unlockListenerAttached = false;
-
-    const unlockAudio = () => {
-      if (videoRef.current) {
-        videoRef.current.muted = false;
-        videoRef.current.volume = 1;
-        void videoRef.current.play().catch(() => {});
-      }
-      window.removeEventListener("pointerdown", unlockAudio);
-      window.removeEventListener("keydown", unlockAudio);
-    };
 
     const startPlayback = () => {
       if (started) return;
       started = true;
 
-      // 1. Attempt unmuted playback with full original intro sound
+      // 1. Attempt unmuted playback with full old-intro sound
       video.muted = false;
       video.volume = 1;
       const unmutedAttempt = video.play();
 
       if (unmutedAttempt !== undefined) {
-        unmutedAttempt.catch(() => {
-          // 2. Fallback to muted autoplay + instant unmute on first tap/click
-          video.muted = true;
-          const mutedAttempt = video.play();
-          if (mutedAttempt !== undefined) {
-            mutedAttempt
-              .then(() => {
-                unlockListenerAttached = true;
-                window.addEventListener("pointerdown", unlockAudio, {
-                  passive: true,
-                });
-                window.addEventListener("keydown", unlockAudio, {
-                  passive: true,
-                });
-              })
-              .catch(() => {
+        unmutedAttempt
+          .then(() => {
+            setIsMuted(false);
+          })
+          .catch(() => {
+            // 2. Browser blocked unmuted autoplay -> start muted and show Sound Off toggle
+            video.muted = true;
+            setIsMuted(true);
+            const mutedAttempt = video.play();
+            if (mutedAttempt !== undefined) {
+              mutedAttempt.catch(() => {
                 setNeedsManualPlay(true);
               });
-          }
-        });
+            }
+          });
       }
     };
 
@@ -111,10 +96,6 @@ export default function IntroVideo({ onComplete }: IntroVideoProps) {
 
     return () => {
       video.removeEventListener("canplay", startPlayback);
-      if (unlockListenerAttached) {
-        window.removeEventListener("pointerdown", unlockAudio);
-        window.removeEventListener("keydown", unlockAudio);
-      }
     };
   }, [finishIntro]);
 
@@ -126,11 +107,36 @@ export default function IntroVideo({ onComplete }: IntroVideoProps) {
     video
       .play()
       .then(() => {
+        setIsMuted(false);
         setNeedsManualPlay(false);
       })
       .catch(() => {
         finishIntro();
       });
+  };
+
+  const toggleSound = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const video = videoRef.current;
+    if (!video) return;
+    const nextMuted = !isMuted;
+    video.muted = nextMuted;
+    video.volume = 1;
+    setIsMuted(nextMuted);
+    if (!nextMuted && video.paused) {
+      void video.play().catch(() => {});
+    }
+  };
+
+  const handleVideoTap = () => {
+    const video = videoRef.current;
+    if (!video || !isMuted) return;
+    video.muted = false;
+    video.volume = 1;
+    setIsMuted(false);
+    if (video.paused) {
+      void video.play().catch(() => {});
+    }
   };
 
   if (phase === "done") {
@@ -142,6 +148,7 @@ export default function IntroVideo({ onComplete }: IntroVideoProps) {
       role="dialog"
       aria-modal="true"
       aria-label={`${siteData.brandName} intro video`}
+      onClick={handleVideoTap}
       className={cn(
         "fixed inset-0 z-[100] flex h-[100dvh] w-screen items-center justify-center overflow-hidden bg-[#050505] transition-opacity duration-600 ease-out",
         phase === "fading" ? "pointer-events-none opacity-0" : "opacity-100"
@@ -182,6 +189,35 @@ export default function IntroVideo({ onComplete }: IntroVideoProps) {
           {siteData.brandName}
         </span>
       </div>
+
+      {/* Bottom-Right Sound ON/OFF Toggle (No Skip Intro) */}
+      {!needsManualPlay && (
+        <div className="absolute bottom-6 right-5 z-20 sm:bottom-8 sm:right-8">
+          <button
+            type="button"
+            onClick={toggleSound}
+            aria-label={isMuted ? "Turn intro sound on" : "Turn intro sound off"}
+            className={cn(
+              "inline-flex items-center gap-2 border px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.2em] text-white backdrop-blur-md transition-all duration-300",
+              isMuted
+                ? "border-[#E11D2E] bg-[#E11D2E] shadow-[0_0_25px_rgba(225,29,46,0.45)] hover:bg-[#c81625]"
+                : "border-white/20 bg-black/70 hover:border-[#E11D2E] hover:bg-[#E11D2E]"
+            )}
+          >
+            {isMuted ? (
+              <>
+                <VolumeX className="h-4 w-4" />
+                <span>Sound Off · Tap for Sound</span>
+              </>
+            ) : (
+              <>
+                <Volume2 className="h-4 w-4" />
+                <span>Sound On</span>
+              </>
+            )}
+          </button>
+        </div>
+      )}
     </div>
   );
 }
